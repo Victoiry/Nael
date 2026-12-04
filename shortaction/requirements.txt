@@ -1,0 +1,5 @@
+# ShortAction — dépendances de base (interface)
+PySide6>=6.5
+
+# Détection clavier macOS (CGEventTap) : voir requirements-macos.txt
+# Détection clavier Windows (optionnelle) : voir requirements-windows.txt

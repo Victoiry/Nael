@@ -26,8 +26,10 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `encodeur/` | 🔗 **Encodeur** — Base64 & URL |
 | `morse/` | 📯 **Morse** — texte ↔ code Morse |
 | `garcon-runner/` | 🏃 **Petit Garçon Runner** — jeu arcade (pygame) |
+| `shortaction/` | ⌨️ **ShortAction** — raccourcis clavier personnalisés (macOS/Windows, app PySide6) |
 
 💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
+Exception : `shortaction/`, une vraie application de bureau (PySide6, voir son dossier).
 
 ## ⬇️ Téléchargements (Mini To-Do, prêts à l'emploi)
 
@@ -309,6 +311,22 @@ Un jeu arcade simple et amusant où vous jouez un petit garçon qui court et sau
 3. Amusez-vous ! 🎮
 
 Le code source du jeu est dans `garcon runner source.py` (nécessite [pygame](https://www.pygame.org/)).
+
+---
+
+## ⌨️ ShortAction (`shortaction/`)
+
+Ma première « vraie » application de bureau : un gestionnaire de **raccourcis
+clavier personnalisés**, pensé d'abord pour macOS (Windows en option).
+Python + PySide6, 100 % open source (MIT), 6 langues, zéro donnée envoyée.
+
+- assistant de création en 5 étapes (conditions, touches, action…),
+- tableau de bord avec statistiques d'utilisation,
+- page Test avec détection des touches en temps réel,
+- thèmes clair/sombre, profils multiples, export/import,
+- n'intercepte jamais les champs de mot de passe (entrée sécurisée macOS).
+
+👉 Installation, captures et documentation : [`shortaction/README.md`](shortaction/README.md)
 
 ---
 

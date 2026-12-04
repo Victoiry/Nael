@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortaction"
+description = "⌨️ ShortAction — transforme n'importe quelle combinaison de touches en action (macOS, Windows). 100 % open source."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Victoiry" }]
+keywords = ["raccourcis", "clavier", "macos", "productivité", "pyside6"]
+classifiers = [
+    "Environment :: GUI",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+]
+dynamic = ["version"]
+dependencies = ["PySide6>=6.5"]
+
+[project.scripts]
+shortaction = "shortaction.app:lancer_application"
+
+[project.urls]
+Homepage = "https://github.com/Victoiry/Nael"
+Issues = "https://github.com/Victoiry/Nael/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "shortaction.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+shortaction = ["../../translations/*.json"]

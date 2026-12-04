@@ -1,0 +1,3 @@
+# ShortAction — dépendances Windows (optionnelles)
+# Détection clavier globale via la bibliothèque « keyboard ».
+keyboard>=0.13
