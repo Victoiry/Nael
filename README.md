@@ -19,6 +19,12 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `poids-dossiers/` | 📏 **Poids-dossiers** — qui bouffe le disque ? |
 | `chrono/` | ⏱️ **Chrono** — chronomètre persistant |
 | `renomme/` | 🏷️ **Renomme** — renommage de fichiers en masse |
+| `dates/` | 📅 **Dates** — calculateur de dates |
+| `mots/` | 📝 **Mots** — compteur de mots et caractères |
+| `compare/` | 🔎 **Compare** — comparaison de textes |
+| `sauvegarde/` | 🗃️ **Sauvegarde** — sauvegardes compressées |
+| `encodeur/` | 🔗 **Encodeur** — Base64 & URL |
+| `morse/` | 📯 **Morse** — texte ↔ code Morse |
 | `garcon-runner/` | 🏃 **Petit Garçon Runner** — jeu arcade (pygame) |
 
 💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
@@ -179,6 +185,74 @@ Renomme des fichiers en masse : remplacement de texte ou numérotation automatiq
 python renomme.py photos --trouver "IMG" --remplacer "VACANCES"            # simulation
 python renomme.py photos --trouver "IMG" --remplacer "VACANCES" --appliquer
 python renomme.py photos --numeroter "photo" --appliquer                   # photo(01).jpg…
+```
+
+### 📅 Dates (`dates/`)
+
+Le calculateur de dates : différences, âge exact, comptes à rebours, calcul
+de dates dans le futur ou le passé. Accepte `demain`, `hier`, `aujourd'hui`…
+
+```bash
+python dates.py difference 25/12/2026 01/01/2027   # 7 jours
+python dates.py age 15/06/1990                     # âge exact + prochain anniversaire
+python dates.py rebours 25/12/2026 "Noël"          # plus que 21 jours !
+python dates.py ajout 04/12/2026 +100j             # (aussi : -3sem, +2mois, +1ans)
+python dates.py maintenant                         # aujourd'hui + n° de semaine
+```
+
+### 📝 Mots (`mots/`)
+
+Compte mots, caractères, lignes, phrases… et estime le temps de lecture.
+Parfait pour les écrits, mémos et rapports.
+
+```bash
+python mots.py "Votre texte ici"        # compte directement
+python mots.py rapport.txt              # compte un fichier
+cat rapport.md | python mots.py         # via pipe
+python mots.py rapport.txt --mots-cles  # top 10 des mots (mots vides exclus)
+```
+
+### 🔎 Compare (`compare/`)
+
+Compare deux fichiers texte ligne par ligne, avec couleurs, résumé et
+pourcentage de similarité. Code de sortie type `diff` (0 = identiques).
+
+```bash
+python compare.py version1.txt version2.txt
+python compare.py a.txt b.txt --contexte 5
+```
+
+### 🗃️ Sauvegarde (`sauvegarde/`)
+
+Crée des archives ZIP horodatées de tes dossiers (`Documents-2026-12-04_18-30.zip`).
+Fichiers cachés ignorés, garde-fou contre les boucles infinies.
+
+```bash
+python sauvegarde.py ~/Documents                  # → ./sauvegardes/
+python sauvegarde.py ~/Documents --vers ~/Backups # destination au choix
+python sauvegarde.py --vers ~/Backups --liste     # lister les sauvegardes
+```
+
+### 🔗 Encodeur (`encodeur/`)
+
+Encode et décode du Base64 et des URL — pratique pour les fichiers binaires,
+les jetons d'API, les liens…
+
+```bash
+python encodeur.py b64 enc "Bonjour"            # → Qm9uam91cg==
+python encodeur.py b64 dec "Qm9uam91cg=="       # → Bonjour
+python encodeur.py url enc "ça va ?"            # → %C3%A7a%20va%20%3F
+python encodeur.py b64 enc --fichier image.png  # encode un fichier binaire
+```
+
+### 📯 Morse (`morse/`)
+
+Convertit texte ↔ code Morse avec détection automatique. Les accents sont
+simplifiés (é → E), les mots séparés par `/`.
+
+```bash
+python morse.py "Le café est prêt"     # → .-.. . / -.-. .- ..-. . / ...
+python morse.py "... --- ..."          # → SOS
 ```
 
 ---
