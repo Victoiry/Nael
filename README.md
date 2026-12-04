@@ -1,12 +1,32 @@
-# 🎮 Mes petits programmes
+# 🎮 Mes projets
 
-Deux petits projets simples et utiles par **Victoiry** !
+Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
+
+## 📁 Organisation du dépôt
+
+| Dossier | Projet |
+|---|---|
+| `minitodo/` | 📝 **Mini To-Do** — liste de tâches dans le terminal |
+| `garcon-runner/` | 🏃 **Petit Garçon Runner** — jeu arcade (pygame) |
+
+## ⬇️ Téléchargements (prêts à l'emploi, sans installer Python)
+
+→ **[GitHub Releases](https://github.com/Victoiry/Nael/releases)**
+
+| Plateforme | Fichier |
+|---|---|
+| 🪟 Windows | `todolist.exe` (dans `todolist-windows.zip`) |
+| 🍎 macOS (Intel **et** Apple Silicon) | `MiniToDo.app` (dans `MiniToDo-mac.zip`) |
+
+> 🍎 **Première ouverture sur Mac** : l'app n'est pas signée par Apple.
+> Si macOS la bloque : clic droit sur `MiniToDo.app` → **Ouvrir** → **Ouvrir**,
+> ou *Réglages Système → Confidentialité & Sécurité → « Ouvrir quand même »*.
 
 ---
 
-## 📝 Mini To-Do — la liste de tâches
+## 📝 Mini To-Do (`minitodo/`)
 
-Un mini logiciel de liste de tâches dans le terminal, écrit en Python 3 (aucune dépendance à installer).
+Un mini logiciel de liste de tâches dans le terminal, écrit en Python 3 (aucune dépendance).
 
 ### Utilisation
 
@@ -20,14 +40,18 @@ python todo.py                     # ➜ mode interactif (menu)
 python todo.py aide                # ➜ l'aide
 ```
 
+Sur Windows, double-clique sur `todolist.exe` : une fenêtre de terminal s'ouvre,
+tape le texte d'une tâche puis Entrée pour l'ajouter (`quit` pour fermer).
+
 ### Sauvegarde
 
-Les tâches sont sauvegardées automatiquement dans `todo.json`, créé à côté du script
-(ce fichier est ignoré par Git pour garder tes données personnelles hors du dépôt).
+- Version script : `todo.json` à côté de `todo.py` (ignoré par Git).
+- Version exe : `%APPDATA%\MiniToDo\todo.json`.
+- Version app Mac : `~/Library/Application Support/MiniToDo/todo.json`.
 
 ---
 
-## 🏃 Petit Garçon Runner — le jeu
+## 🏃 Petit Garçon Runner (`garcon-runner/`)
 
 Un jeu arcade simple et amusant où vous jouez un petit garçon qui court et saute !
 
@@ -47,7 +71,7 @@ Un jeu arcade simple et amusant où vous jouez un petit garçon qui court et sau
 
 ### 🔧 Installation & Lancement
 
-1. Téléchargez le fichier `garcon runner.exe`
+1. Téléchargez le fichier `garcon runner.exe` (dans ce dossier)
 2. Double-cliquez pour lancer le jeu
 3. Amusez-vous ! 🎮
 
