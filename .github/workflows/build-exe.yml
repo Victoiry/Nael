@@ -183,6 +183,9 @@ jobs:
     needs: [windows, macos]
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
     steps:
       - name: Télécharger les artefacts
         uses: actions/download-artifact@v4
@@ -223,6 +226,28 @@ jobs:
 
           Sauvegarde : `~/Library/Application Support/MiniToDo/todo.json`
           NOTES
-          gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
-          gh release create "$TAG" dist-files/* --title "Mini To-Do $TAG" --notes-file notes.md
-          gh release view "$TAG"
+          {
+            set +e
+            set -x
+            echo "=== contexte ==="
+            echo "repo=$GITHUB_REPOSITORY ref=$GITHUB_REF sha=$GITHUB_SHA"
+            gh --version | head -1
+            ls -laR dist-files
+            echo "=== suppression éventuelle ==="
+            gh release delete "$TAG" --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+            echo "=== création ==="
+            gh release create "$TAG" dist-files/* --title "Mini To-Do $TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
+            echo "=== vérification ==="
+            gh release view "$TAG" --repo "$GITHUB_REPOSITORY"
+          } > release-step.log 2>&1
+          status=$?
+          cat release-step.log
+          exit $status
+
+      - name: Publier le log d'échec (diagnostic)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "Échec du job « Publication de la release » — run ${{ github.run_id }}"; echo; tail -c 8000 release-step.log 2>/dev/null || echo "(pas de log disponible)"; } > diagnostic.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "CI : échec release (run ${{ github.run_id }})" --body-file diagnostic.md
