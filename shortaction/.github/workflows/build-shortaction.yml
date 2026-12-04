@@ -1,0 +1,82 @@
+name: 🏗️ Build ShortAction
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (ex. 0.1.0)"
+        required: true
+        default: "0.1.0"
+  push:
+    branches: [main]
+    paths:
+      - "shortaction/**"
+
+permissions:
+  contents: write
+
+jobs:
+  tests:
+    name: 🧪 Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Tests unitaires
+        working-directory: shortaction
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+      - name: Vérification des traductions
+        working-directory: shortaction
+        run: |
+          python3 tools/extraction_cles.py > tools/cles_attendues.txt
+          python3 tools/fusioner.py
+          python3 tools/ecrire_langues.py
+
+  macos:
+    name: 🍎 .app (macOS)
+    needs: tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compilation
+        working-directory: shortaction
+        run: |
+          python3 -m pip install pyinstaller -r requirements.txt -r requirements-macos.txt
+          python3 -m PyInstaller --name ShortAction --windowed --noconfirm \
+            --paths src --add-data "translations:translations" main.py
+          codesign --force --deep --sign - "dist/ShortAction.app" || true
+      - name: Archive
+        working-directory: shortaction/dist
+        run: zip -qry ShortAction-mac.zip ShortAction.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShortAction-mac
+          path: shortaction/dist/ShortAction-mac.zip
+
+  windows:
+    name: 🪟 .exe (Windows)
+    needs: tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compilation
+        working-directory: shortaction
+        shell: cmd
+        run: |
+          python -m pip install pyinstaller -r requirements.txt -r requirements-windows.txt
+          python -m PyInstaller --name ShortAction --windowed --noconfirm --paths src --add-data "translations;translations" main.py
+      - name: Archive
+        working-directory: shortaction/dist
+        shell: bash
+        run: 7z a ShortAction-windows.zip ShortAction
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShortAction-windows
+          path: shortaction/dist/ShortAction-windows.zip
