@@ -1,0 +1,6 @@
+# Données personnelles de la Mini To-Do
+todo.json
+
+# Python
+__pycache__/
+*.pyc
