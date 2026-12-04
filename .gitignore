@@ -3,6 +3,9 @@ todo.json
 depenses.json
 chrono.json
 
+# Sauvegardes créées par sauvegarde/
+sauvegardes/
+
 # Python
 __pycache__/
 *.pyc
