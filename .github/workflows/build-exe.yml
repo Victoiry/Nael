@@ -1,16 +1,26 @@
 name: Build des exécutables
 
-# Compile Mini To-Do en .exe (Windows) et en .app universel Intel + Apple Silicon (macOS).
+# Compile Mini To-Do en .exe (Windows) et en .app universel Intel + Apple Silicon (macOS),
+# puis publie une GitHub Release avec les deux archives.
 # Se lance à la main : onglet Actions → « Build des exécutables » → Run workflow
-# (ou : gh workflow run build-exe.yml)
+# (ou : gh workflow run build-exe.yml -f version=1.0.1)
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de version (ex : 1.0.0)"
+        required: false
+        default: "1.0.0"
+
+permissions:
+  contents: write
 
 jobs:
   windows:
     name: Windows (.exe)
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -53,27 +63,36 @@ jobs:
   macos:
     name: macOS universel (.app)
     runs-on: macos-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
-      - name: Installer Rosetta (pour la tranche Intel)
-        run: sudo /usr/sbin/softwareupdate --install-rosetta --agree-to-license || true
+      - name: Installer Rosetta (seulement si absent)
+        run: |
+          if [ ! -f /Library/Apple/usr/libexec/oah/libRosettaRuntime ]; then
+            sudo /usr/sbin/softwareupdate --install-rosetta --agree-to-license
+          else
+            echo "Rosetta déjà installé."
+          fi
 
       - name: Installer Python universal2
         run: |
           curl -fsSL -o /tmp/python.pkg https://www.python.org/ftp/python/3.12.8/python-3.12.8-macos11.pkg
           sudo installer -pkg /tmp/python.pkg -target /
           /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m pip install --upgrade pip pyinstaller
+          /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -c "import platform; print('Python OK')"
 
       - name: Compiler la tranche Apple Silicon (arm64)
         run: |
           PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
           $PY -m PyInstaller --onedir --noconfirm --clean --name todolist minitodo/todo.py
+          ls -la dist/todolist | head
 
       - name: Compiler la tranche Intel (x86_64)
         run: |
           PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
           arch -x86_64 $PY -m PyInstaller --onedir --noconfirm --clean --name todolist --distpath dist-x86 --workpath build-x86 --specpath build-x86 minitodo/todo.py
+          ls -la dist-x86/todolist | head
 
       - name: Fusionner en binaire universel (lipo)
         run: |
@@ -85,7 +104,8 @@ jobs:
               lipo -create -output /tmp/lipo.tmp "../payload/$f" "$f" && mv /tmp/lipo.tmp "../payload/$f"
             fi
           done
-          lipo -info "$GITHUB_WORKSPACE/payload/todolist"
+          cd "$GITHUB_WORKSPACE"
+          lipo -info payload/todolist
 
       - name: Assembler MiniToDo.app
         run: |
@@ -130,6 +150,7 @@ jobs:
           chmod +x "$APP/Contents/MacOS/MiniToDo"
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep "$APP" && echo "Signature OK"
+          plutil -lint "$APP/Contents/Info.plist"
 
       - name: Créer le zip
         run: |
@@ -150,8 +171,58 @@ jobs:
           Sauvegarde : ~/Library/Application Support/MiniToDo/todo.json
           TXT
           zip -qry MiniToDo-mac.zip MiniToDo.app LISEZMOI.txt
+          ls -la MiniToDo-mac.zip
 
       - uses: actions/upload-artifact@v4
         with:
           name: todolist-mac
           path: MiniToDo-mac.zip
+
+  release:
+    name: Publication de la release
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Télécharger les artefacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-files
+          merge-multiple: true
+
+      - name: Lister les fichiers
+        run: ls -laR dist-files
+
+      - name: Créer la release GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.inputs.version || '1.0.0' }}
+        run: |
+          TAG="v${VERSION}"
+          cat > notes.md <<'NOTES'
+          ## 📝 Mini To-Do — exécutables prêts à l'emploi
+
+          ### 🪟 Windows
+          1. Télécharge `todolist-windows.zip` et dézippe-le
+          2. Double-clique sur `todolist.exe`
+          3. Une fenêtre de terminal s'ouvre : tape une tâche puis Entrée pour
+             l'ajouter — commandes : `liste`, `finir 1`, `supprimer 2`,
+             `tout-fini`, `aide`, `quit`
+
+          Sauvegarde : `%APPDATA%\MiniToDo\todo.json`
+
+          ### 🍎 macOS — universel (Intel **et** Apple Silicon)
+          1. Télécharge `MiniToDo-mac.zip` et dézippe-le
+          2. Glisse `MiniToDo.app` dans Applications, puis double-clique :
+             Terminal s'ouvre avec la liste de tâches
+          3. Mêmes commandes : texte + Entrée, `liste`, `finir 1`, etc.
+
+          ⚠️ App non signée par Apple : au premier lancement, si macOS la bloque,
+          fais un clic droit sur l'app → **Ouvrir** → **Ouvrir** (ou *Réglages
+          Système → Confidentialité & Sécurité → « Ouvrir quand même »*).
+
+          Sauvegarde : `~/Library/Application Support/MiniToDo/todo.json`
+          NOTES
+          gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
+          gh release create "$TAG" dist-files/* --title "Mini To-Do $TAG" --notes-file notes.md
+          gh release view "$TAG"
