@@ -4,3 +4,8 @@ todo.json
 # Python
 __pycache__/
 *.pyc
+
+# Builds PyInstaller (faits par GitHub Actions, pas besoin de les garder)
+build/
+dist/
+*.spec

@@ -1,0 +1,157 @@
+name: Build des exécutables
+
+# Compile Mini To-Do en .exe (Windows) et en .app universel Intel + Apple Silicon (macOS).
+# Se lance à la main : onglet Actions → « Build des exécutables » → Run workflow
+# (ou : gh workflow run build-exe.yml)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer PyInstaller
+        run: pip install pyinstaller
+
+      - name: Compiler todolist.exe
+        run: pyinstaller --onefile --noconfirm --clean --name todolist minitodo/todo.py
+
+      - name: Créer le zip
+        shell: pwsh
+        run: |
+          @'
+          MINI TODO - todolist.exe (Windows)
+          ==================================
+
+          1. Double-clique sur todolist.exe
+          2. Une fenetre de terminal s'ouvre :
+             - tape le texte d'une tache puis Entree pour l'ajouter
+             - liste       -> voir les taches
+             - finir 1     -> cocher la tache n1
+             - supprimer 2 -> supprimer la tache n2
+             - tout-fini   -> tout cocher
+             - aide        -> l'aide
+             - quit        -> quitter
+
+          Sauvegarde : %APPDATA%\MiniToDo\todo.json
+          '@ | Set-Content -Encoding UTF8 LISEZMOI.txt
+          Compress-Archive -Path dist/todolist.exe, LISEZMOI.txt -DestinationPath todolist-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: todolist-windows
+          path: todolist-windows.zip
+
+  macos:
+    name: macOS universel (.app)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Rosetta (pour la tranche Intel)
+        run: sudo /usr/sbin/softwareupdate --install-rosetta --agree-to-license || true
+
+      - name: Installer Python universal2
+        run: |
+          curl -fsSL -o /tmp/python.pkg https://www.python.org/ftp/python/3.12.8/python-3.12.8-macos11.pkg
+          sudo installer -pkg /tmp/python.pkg -target /
+          /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m pip install --upgrade pip pyinstaller
+
+      - name: Compiler la tranche Apple Silicon (arm64)
+        run: |
+          PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+          $PY -m PyInstaller --onedir --noconfirm --clean --name todolist minitodo/todo.py
+
+      - name: Compiler la tranche Intel (x86_64)
+        run: |
+          PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+          arch -x86_64 $PY -m PyInstaller --onedir --noconfirm --clean --name todolist --distpath dist-x86 --workpath build-x86 --specpath build-x86 minitodo/todo.py
+
+      - name: Fusionner en binaire universel (lipo)
+        run: |
+          rm -rf payload
+          cp -R dist/todolist payload
+          cd dist-x86/todolist
+          find . -type f -print0 | while IFS= read -r -d '' f; do
+            if [ -f "../payload/$f" ] && file "../payload/$f" | grep -q "Mach-O" && file "$f" | grep -q "Mach-O"; then
+              lipo -create -output /tmp/lipo.tmp "../payload/$f" "$f" && mv /tmp/lipo.tmp "../payload/$f"
+            fi
+          done
+          lipo -info "$GITHUB_WORKSPACE/payload/todolist"
+
+      - name: Assembler MiniToDo.app
+        run: |
+          APP=MiniToDo.app
+          rm -rf "$APP"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          cp -R payload "$APP/Contents/Resources/todolist"
+          cat > "$APP/Contents/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>CFBundleName</key>
+              <string>Mini ToDo</string>
+              <key>CFBundleDisplayName</key>
+              <string>Mini ToDo</string>
+              <key>CFBundleIdentifier</key>
+              <string>fr.victoiry.minitodo</string>
+              <key>CFBundleExecutable</key>
+              <string>MiniToDo</string>
+              <key>CFBundleVersion</key>
+              <string>1.0.0</string>
+              <key>CFBundleShortVersionString</key>
+              <string>1.0.0</string>
+              <key>CFBundlePackageType</key>
+              <string>APPL</string>
+              <key>LSMinimumSystemVersion</key>
+              <string>10.13</string>
+              <key>NSHighResolutionCapable</key>
+              <true/>
+          </dict>
+          </plist>
+          PLIST
+          cat > "$APP/Contents/MacOS/MiniToDo" <<'LAUNCHER'
+          #!/bin/bash
+          # Ouvre Terminal et y lance la liste de tâches
+          DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../Resources/todolist" && pwd)"
+          /usr/bin/osascript \
+            -e "tell application \"Terminal\" to activate" \
+            -e "tell application \"Terminal\" to do script \"'$DIR/todolist'\""
+          LAUNCHER
+          chmod +x "$APP/Contents/MacOS/MiniToDo"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep "$APP" && echo "Signature OK"
+
+      - name: Créer le zip
+        run: |
+          cat > LISEZMOI.txt <<'TXT'
+          MINI TODO - MiniToDo.app (macOS, universel Intel + Apple Silicon)
+          =================================================================
+
+          1. Dezippe puis glisse MiniToDo.app dans Applications.
+          2. Double-clique : Terminal s'ouvre avec ta liste de taches.
+             - tape le texte d'une tache puis Entree pour l'ajouter
+             - liste / finir 1 / supprimer 2 / tout-fini / aide / quit
+
+          ⚠️ Cette app n'est pas signée par Apple. Au premier lancement,
+          si macOS la bloque : clic droit sur l'app -> Ouvrir -> Ouvrir.
+          Sinon : Réglages Système -> Confidentialité & Sécurité
+          -> "Ouvrir quand même".
+
+          Sauvegarde : ~/Library/Application Support/MiniToDo/todo.json
+          TXT
+          zip -qry MiniToDo-mac.zip MiniToDo.app LISEZMOI.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: todolist-mac
+          path: MiniToDo-mac.zip

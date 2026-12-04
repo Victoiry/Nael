@@ -12,17 +12,49 @@ Utilisation :
     python todo.py aide                  -> affiche l'aide
     python todo.py                       -> mode interactif (menu)
 
-Les tâches sont sauvegardées dans todo.json, à côté de ce script.
+Les tâches sont sauvegardées dans todo.json :
+- version script  : à côté de todo.py
+- version exe/app : dans les dados de l'utilisateur (voir _chemin_sauvegarde)
 Aucune dépendance : juste Python 3 !
 """
 
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
 
-# --- Emplacement du fichier de sauvegarde (à côté du script) ---
-FICHIER = Path(__file__).parent / "todo.json"
+
+def _chemin_sauvegarde() -> Path:
+    """Renvoie l'emplacement de todo.json.
+
+    - Version script  (python todo.py) : à côté du script.
+    - Version exe/app (PyInstaller)    : dans les dados de l'utilisateur,
+      car __file__ pointerait vers un dossier temporaire qui est
+      supprimé à la fermeture du programme.
+    """
+    if getattr(sys, "frozen", False):  # Programme compilé (.exe / .app)
+        if os.name == "nt":  # Windows
+            base = Path(os.environ.get("APPDATA", str(Path.home())))
+        else:  # macOS / Linux
+            base = Path.home() / "Library" / "Application Support"
+        dossier = base / "MiniToDo"
+    else:  # Script Python classique
+        dossier = Path(__file__).resolve().parent
+    dossier.mkdir(parents=True, exist_ok=True)
+    return dossier / "todo.json"
+
+
+# --- Emplacement du fichier de sauvegarde ---
+FICHIER = _chemin_sauvegarde()
+
+# S'assurer que l'affichage UTF-8 ne provoque pas de plantage
+# (vieille console Windows, sortie redirigée dans un fichier, etc.)
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 # --- Couleurs du terminal (désactivées si le terminal ne les gère pas) ---
 COULEURS_ON = sys.stdout.isatty()
