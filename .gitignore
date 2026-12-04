@@ -1,5 +1,7 @@
-# Données personnelles de la Mini To-Do
+# Données personnelles des outils
 todo.json
+depenses.json
+chrono.json
 
 # Python
 __pycache__/
