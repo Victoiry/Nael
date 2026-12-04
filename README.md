@@ -13,6 +13,12 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `convertisseur/` | 📐 **Convertisseur d'unités** |
 | `hachage/` | 🔑 **Hachage** — empreintes de fichiers et textes |
 | `calculette/` | 🧮 **Calculette** sécurisée |
+| `des/` | 🎲 **Des** — dés, pile ou face, tirages au sort |
+| `depenses/` | 💶 **Dépenses** — suivi de dépenses simple |
+| `doublons/` | 🔍 **Doublons** — fichiers identiques |
+| `poids-dossiers/` | 📏 **Poids-dossiers** — qui bouffe le disque ? |
+| `chrono/` | ⏱️ **Chrono** — chronomètre persistant |
+| `renomme/` | 🏷️ **Renomme** — renommage de fichiers en masse |
 | `garcon-runner/` | 🏃 **Petit Garçon Runner** — jeu arcade (pygame) |
 
 💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
@@ -103,6 +109,76 @@ système ne peut être exécutée — testé !) : opérateurs, parenthèses, fon
 python calculette.py "2 + 3 * (4 - 1)"    # 11
 python calculette.py "sqrt(16) + pi"      # 7.14159265359
 python calculette.py                      # mode interactif
+```
+
+### 🎲 Des (`des/`)
+
+Dés, pile ou face et tirages au sort — parfait pour les jeux de plateau et
+les décisions du groupe. Aléatoire vraiment impartial (module `secrets`).
+
+```bash
+python des.py                             # 1 dé 6 faces
+python des.py 2d6+3                       # notation de jeu : NdX±M
+python des.py pile                        # pile ou face (ou : face)
+python des.py choix pizza burger sushi    # tirage au sort
+python des.py tirage 1 100                # nombre aléatoire
+```
+
+### 💶 Dépenses (`depenses/`)
+
+Note tes dépenses, consulte-les par mois et vois où part ton argent.
+
+```bash
+python depenses.py ajouter 12.50 "courses au marché"
+python depenses.py liste                  # mois en cours
+python depenses.py liste --tout           # tout l'historique
+python depenses.py total                  # récap : total, moyenne, plus grosses
+python depenses.py supprimer 3
+```
+
+Sauvegarde dans `depenses.json` (ignoré par Git).
+
+### 🔍 Doublons (`doublons/`)
+
+Trouve les fichiers identiques d'un dossier (méthode rapide : taille d'abord,
+empreinte SHA-256 ensuite). **Lecture seule** : rien n'est jamais supprimé.
+
+```bash
+python doublons.py ~/Pictures             # analyse récursive
+python doublons.py . --pas-profond        # dossier courant uniquement
+python doublons.py . --min 1024           # ignorer les petits fichiers
+```
+
+### 📏 Poids-dossiers (`poids-dossiers/`)
+
+Vois qui bouffe toute la place sur ton disque : sous-dossiers les plus lourds
+(avec barres) et plus gros fichiers.
+
+```bash
+python poids-dossiers.py .                # dossier courant
+python poids-dossiers.py ~/Téléchargements --profond 3 --top 15
+```
+
+### ⏱️ Chrono (`chrono/`)
+
+Un chronomètre qui survit à la fermeture du terminal (état sauvegardé).
+
+```bash
+python chrono.py demarrer   # ➜ départ
+python chrono.py tour       # ➜ note un temps intermédiaire
+python chrono.py statut     # ➜ temps écoulé
+python chrono.py arret      # ➜ résultat final
+```
+
+### 🏷️ Renomme (`renomme/`)
+
+Renomme des fichiers en masse : remplacement de texte ou numérotation automatique.
+**Simulation par défaut**, jamais d'écrasement.
+
+```bash
+python renomme.py photos --trouver "IMG" --remplacer "VACANCES"            # simulation
+python renomme.py photos --trouver "IMG" --remplacer "VACANCES" --appliquer
+python renomme.py photos --numeroter "photo" --appliquer                   # photo(01).jpg…
 ```
 
 ---
