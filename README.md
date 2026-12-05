@@ -28,6 +28,7 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `garcon-runner/` | 🏃 **Petit Garçon Runner** — jeu arcade (pygame) |
 | `shortaction/` | ⌨️ **ShortAction** — raccourcis clavier personnalisés (macOS/Windows, app PySide6) |
 | `depotscore/` | 🩺 **DepotScore** — audit de dépôts GitHub : score, utilité, lien de téléchargement |
+| `sillage/` | 🌊 **Sillage** — mémorisation par répétition espacée (app web locale, Python) |
 
 💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
 Exception : `shortaction/`, une vraie application de bureau (PySide6, voir son dossier).
@@ -346,6 +347,27 @@ python depotscore/depotscore.py --moi --format markdown -o rapport.md
 
 Les 9 critères (README, licence, contenu, documentation, tests, CI, release,
 maintenance…) sont détaillés dans [`depotscore/README.md`](depotscore/README.md).
+
+---
+
+## 🌊 Sillage (`sillage/`)
+
+Une vraie application de **mémorisation par répétition espacée**, 100 % locale.
+Créez vos cartes, révisez au bon moment, suivez votre série et votre rétention.
+Aucun compte, aucune donnée envoyée, aucune dépendance.
+
+- paquets, cartes, astuces et tags,
+- sessions plein écran avec réponses au clavier (Espace, 1–4),
+- tableau de bord et statistiques, thème clair/sombre,
+- import/export JSON, export CSV, trois paquets de démonstration,
+- installable avec `pip install .` puis la commande `sillage`.
+
+```bash
+cd sillage
+python main.py          # ou : python -m pip install . && sillage
+```
+
+👉 Présentation, algorithme et API : [`sillage/README.md`](sillage/README.md)
 
 ---
 

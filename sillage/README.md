@@ -29,9 +29,19 @@ publicité : vos données restent dans un fichier sur votre appareil.
 
 Prérequis : **Python 3.9 ou plus récent**. Aucune dépendance à installer.
 
+### Sans installation
+
 ```bash
 cd sillage
 python main.py
+```
+
+### Installation locale (recommandée)
+
+```bash
+cd sillage
+python -m pip install .
+sillage                 # lance l'application
 ```
 
 Le navigateur s'ouvre sur **http://127.0.0.1:8765**. Sillage fonctionne aussi
@@ -101,8 +111,8 @@ sillage/
 │   ├── magasin.py          persistance JSON + import/export
 │   ├── statistiques.py     indicateurs et progression
 │   ├── demo.py             paquets de démonstration
-│   └── serveur.py          serveur HTTP local + API JSON
-├── web/                    interface (HTML, CSS, JS, sans framework)
+│   ├── serveur.py          serveur HTTP local + API JSON
+│   └── web/                interface (HTML, CSS, JS, sans framework)
 ├── tests/                  tests unitaires et tests HTTP
 └── docs/                   algorithme, API, illustrations
 ```

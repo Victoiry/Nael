@@ -25,7 +25,12 @@ jobs:
         run: python -m py_compile src/sillage/*.py
       - name: Vérification JavaScript
         working-directory: sillage
-        run: node --check web/app.js
+        run: node --check src/sillage/web/app.js
       - name: Tests unitaires
         working-directory: sillage
         run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Vérification du paquet installable
+        working-directory: sillage
+        run: |
+          python -m pip install --no-deps .
+          python -c "from sillage.serveur import DOSSIER_WEB; assert (DOSSIER_WEB / 'index.html').exists(); print('Paquet OK')"

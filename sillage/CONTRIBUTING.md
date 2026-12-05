@@ -8,7 +8,7 @@ Python standard côté serveur, HTML/CSS/JS sans framework côté interface.
 ```bash
 cd sillage
 PYTHONPATH=src python3 -m unittest discover -s tests -v
-node --check web/app.js
+node --check src/sillage/web/app.js
 ```
 
 ## Principes

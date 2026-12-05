@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sillage"
+version = "1.0.0"
+description = "🌊 Sillage — révise au bon moment, retiens pour longtemps. Application locale de répétition espacée."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Victoiry" }]
+keywords = ["mémorisation", "répétition espacée", "cartes", "apprentissage", "SM-2"]
+classifiers = [
+    "Environment :: Web Environment",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+]
+dependencies = []
+
+[project.scripts]
+sillage = "sillage.serveur:main"
+
+[project.urls]
+Homepage = "https://github.com/Victoiry/Nael"
+Documentation = "https://github.com/Victoiry/Nael/tree/main/sillage/docs"
+Issues = "https://github.com/Victoiry/Nael/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sillage = ["web/*"]
