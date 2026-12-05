@@ -44,11 +44,27 @@ jobs:
           python-version: "3.11"
       - name: Compilation
         working-directory: shortaction
+        shell: bash
         run: |
-          python3 -m pip install pyinstaller -r requirements.txt -r requirements-macos.txt
-          python3 -m PyInstaller --name ShortAction --windowed --noconfirm \
-            --paths src --add-data "translations:translations" main.py
-          codesign --force --deep --sign - "dist/ShortAction.app" || true
+          set -o pipefail
+          {
+            python3 -m pip install pyinstaller -r requirements.txt -r requirements-macos.txt
+            python3 -m PyInstaller --name ShortAction --windowed --noconfirm \
+              --paths src --add-data "translations:translations" main.py
+            codesign --force --deep --sign - "dist/ShortAction.app" || true
+          } 2>&1 | tee /tmp/shortaction-build.log
+      - name: Diagnostic si échec
+        if: failure()
+        shell: bash
+        run: |
+          python3 - <<'PYLOG'
+          from pathlib import Path
+          log = Path("/tmp/shortaction-build.log")
+          if log.exists():
+              tail = log.read_text(errors="replace")[-3000:]
+              tail = tail.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error::{tail}")
+          PYLOG
       - name: Archive
         working-directory: shortaction/dist
         run: zip -qry ShortAction-mac.zip ShortAction.app
