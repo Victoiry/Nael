@@ -23,7 +23,7 @@ from .modeles import vers_iso
 from .ordonnanceur import previsualiser
 from .statistiques import calculer_statistiques
 
-DOSSIER_WEB = Path(__file__).resolve().parents[2] / "web"
+DOSSIER_WEB = Path(__file__).resolve().parent / "web"
 TAILLE_MAX_REQUETE = 10 * 1024 * 1024
 
 
