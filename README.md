@@ -27,6 +27,7 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `morse/` | 📯 **Morse** — texte ↔ code Morse |
 | `garcon-runner/` | 🏃 **Petit Garçon Runner** — jeu arcade (pygame) |
 | `shortaction/` | ⌨️ **ShortAction** — raccourcis clavier personnalisés (macOS/Windows, app PySide6) |
+| `depotscore/` | 🩺 **DepotScore** — audit de dépôts GitHub : score, utilité, lien de téléchargement |
 
 💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
 Exception : `shortaction/`, une vraie application de bureau (PySide6, voir son dossier).
@@ -327,6 +328,24 @@ Python + PySide6, 100 % open source (MIT), 6 langues, zéro donnée envoyée.
 - n'intercepte jamais les champs de mot de passe (entrée sécurisée macOS).
 
 👉 Installation, captures et documentation : [`shortaction/README.md`](shortaction/README.md)
+
+---
+
+## 🩺 DepotScore (`depotscore/`)
+
+Un outil qui **vérifie la complétude de dépôts GitHub** et leur attribue un
+**score sur 100**. Pour chaque dépôt : à quoi il sert, ce qui manque, et un
+lien de téléchargement (release adaptée à votre système, sinon code source ZIP).
+
+```bash
+python depotscore/depotscore.py Victoiry           # tous les dépôts d'un compte
+python depotscore/depotscore.py Victoiry/Nael      # un seul dépôt
+python depotscore/depotscore.py --moi --details    # vos dépôts, critères détaillés
+python depotscore/depotscore.py --moi --format markdown -o rapport.md
+```
+
+Les 9 critères (README, licence, contenu, documentation, tests, CI, release,
+maintenance…) sont détaillés dans [`depotscore/README.md`](depotscore/README.md).
 
 ---
 
