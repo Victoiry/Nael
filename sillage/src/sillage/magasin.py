@@ -46,7 +46,7 @@ def dossier_donnees() -> Path:
     if os.name == "nt":
         base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
         return base / NOM
-    if os.uname().sysname == "Darwin":  # type: ignore[attr-defined]
+    if sys.platform == "darwin":
         return Path.home() / "Library" / "Application Support" / NOM
     base = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
     return base / "sillage"

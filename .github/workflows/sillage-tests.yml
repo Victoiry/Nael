@@ -23,6 +23,9 @@ jobs:
       - name: Compilation
         working-directory: sillage
         run: python -m py_compile src/sillage/*.py
+      - name: Vérification JavaScript
+        working-directory: sillage
+        run: node --check web/app.js
       - name: Tests unitaires
         working-directory: sillage
         run: PYTHONPATH=src python -m unittest discover -s tests -v
