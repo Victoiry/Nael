@@ -1,0 +1,28 @@
+name: 🌊 Tests Sillage
+on:
+  push:
+    branches: [main]
+    paths: ["sillage/**", ".github/workflows/sillage-tests.yml"]
+  pull_request:
+    paths: ["sillage/**", ".github/workflows/sillage-tests.yml"]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compilation
+        working-directory: sillage
+        run: python -m py_compile src/sillage/*.py
+      - name: Tests unitaires
+        working-directory: sillage
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
