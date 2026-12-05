@@ -1,0 +1,18 @@
+{
+  "name": "Sillage",
+  "short_name": "Sillage",
+  "description": "Révise au bon moment. Retiens pour longtemps.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#17352d",
+  "icons": [
+    {
+      "src": "/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
