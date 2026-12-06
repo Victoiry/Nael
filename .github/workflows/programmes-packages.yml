@@ -97,7 +97,12 @@ jobs:
           set -o pipefail
           {
             PAQUET=$(find "${{ matrix.projet }}/dist" -maxdepth 1 -name '*.pkg' | head -1)
-            sudo installer -pkg "$PAQUET" -target /
+            echo "=== Contenu du paquet ==="
+            pkgutil --payload-files "$PAQUET" | head -20
+            sudo installer -verbose -pkg "$PAQUET" -target /
+            echo "=== Applications visibles ==="
+            ls -la /Applications || true
+            find /Applications /Users/runner /private/tmp -maxdepth 5 -name '*.app' -print 2>/dev/null | head -30 || true
             python3 outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
           } 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
