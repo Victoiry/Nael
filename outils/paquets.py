@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -265,14 +266,30 @@ def _construire_pkg_macos(programme: dict) -> None:
         destination = racine_paquet / "Applications"
         destination.mkdir(parents=True)
         shutil.copytree(application, destination / application.name, symlinks=True)
+
+        # Sans cela, macOS peut « relocaliser » l'installation vers une
+        # copie existante de l'app au lieu de l'installer dans /Applications.
+        composants = dist / "composants.plist"
+        subprocess.run([
+            "pkgbuild", "--analyze", "--root", str(racine_paquet), str(composants),
+        ], check=True)
+        with composants.open("rb") as fichier:
+            description = plistlib.load(fichier)
+        for composant in description:
+            composant["BundleIsRelocatable"] = False
+        with composants.open("wb") as fichier:
+            plistlib.dump(description, fichier)
+
         subprocess.run([
             "pkgbuild", "--root", str(racine_paquet),
+            "--component-plist", str(composants),
             "--install-location", "/",
             "--identifier", identifiant,
             "--version", programme["version"],
             str(paquet),
         ], check=True)
         shutil.rmtree(racine_paquet)
+        composants.unlink(missing_ok=True)
         return
 
     executable = dist / base
