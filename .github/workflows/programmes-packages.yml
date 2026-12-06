@@ -97,12 +97,7 @@ jobs:
           set -o pipefail
           {
             PAQUET=$(find "${{ matrix.projet }}/dist" -maxdepth 1 -name '*.pkg' | head -1)
-            echo "=== Contenu du paquet ==="
-            pkgutil --payload-files "$PAQUET" | head -20
-            sudo installer -verbose -pkg "$PAQUET" -target /
-            echo "=== Applications visibles ==="
-            find /Applications /Users/runner /private/tmp -maxdepth 5 -name '*${{ matrix.projet }}*.app' -print 2>/dev/null || true
-            find / -maxdepth 8 -name 'GarconRunner1.0.app' -print 2>/dev/null | head -10 || true
+            sudo installer -pkg "$PAQUET" -target /
             python3 outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
           } 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
