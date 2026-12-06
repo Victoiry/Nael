@@ -194,12 +194,7 @@
       "version": "1.0.0",
       "version_courte": "1.0",
       "type": "jeu",
-      "dependances": [
-        "pygame>=2.5"
-      ],
-      "collecte": [
-        "pygame"
-      ],
+      "dependances": [],
       "interface": "native"
     },
     {

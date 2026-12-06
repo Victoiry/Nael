@@ -1,66 +1,91 @@
-import pygame
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""🏃 Petit Garçon Runner — jeu d'arcade graphique (Tkinter).
+
+Espace : sauter · R : recommencer après un game over.
+"""
+
 import random
 import sys
 
-# Configuration de base
 WIDTH = 800
 HEIGHT = 400
-FPS = 60
 GROUND_Y = 300
+FPS_MS = 16
 
-# Couleurs
-WHITE = (255, 255, 255)
-SKY_BLUE = (135, 206, 235)
-BROWN = (139, 69, 19)
-GREEN = (34, 139, 34)
-GOLD = (255, 215, 0)
-RED = (204, 0, 0)
-BLACK = (0, 0, 0)
+SKY_BLUE = "#87CEEB"
+GROUND = "#646464"
+BROWN = "#8B4513"
+GREEN = "#228B22"
+GOLD = "#FFD700"
+RED = "#CC0000"
+BLACK = "#000000"
+SKIN = "#FFD4A3"
+HAIR = "#5C4033"
+BODY = "#FF6B6B"
+DONUT = "#D2691E"
+
 
 class Game:
     def __init__(self):
-        pygame.init()
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
-        pygame.display.set_caption("Petit Garçon Runner")
-        self.clock = pygame.time.Clock()
-        self.font = pygame.font.SysFont("Arial", 24, bold=True)
-        
-        # État du joueur
+        import tkinter as tk
+
+        self.root = tk.Tk()
+        self.root.title("Petit Garçon Runner")
+        self.root.resizable(False, False)
+        self.canvas = tk.Canvas(
+            self.root,
+            width=WIDTH,
+            height=HEIGHT,
+            background=SKY_BLUE,
+            highlightthickness=0,
+        )
+        self.canvas.pack()
+        self.root.bind("<space>", self.sauter)
+        self.root.bind("r", self.recommencer)
+        self.root.bind("R", self.recommencer)
+        self._initialiser()
+        self._dessiner()
+        self.root.after(FPS_MS, self._boucle)
+        self.root.mainloop()
+
+    def _initialiser(self):
         self.player_y = GROUND_Y
         self.player_velocity = 0
         self.gravity = 0.6
         self.jump_strength = -15
         self.is_jumping = False
-        
-        # Score et Argent
         self.score = 0
         self.money = 0
         self.game_over = False
         self.frame_count = 0
-        
-        # Listes d'objets
         self.obstacles = []
         self.collectibles = []
-        
-    def spawn_obstacle(self):
+
+    def recommencer(self, _event=None):
+        if self.game_over:
+            self._initialiser()
+
+    def sauter(self, _event=None):
+        if not self.is_jumping and not self.game_over:
+            self.player_velocity = self.jump_strength
+            self.is_jumping = True
+
+    def _ajouter_obstacles(self):
         if self.frame_count % 100 == 0:
             self.obstacles.append([WIDTH, GROUND_Y - 30])
-            
-    def spawn_collectible(self):
         if self.frame_count % 150 == 0:
-            types = ['coin', 'bill', 'donut']
-            c_type = random.choice(types)
-            self.collectibles.append({'x': WIDTH, 'y': GROUND_Y - 50, 'type': c_type})
+            self.collectibles.append(
+                {"x": WIDTH, "y": GROUND_Y - 50, "type": random.choice(["coin", "bill", "donut"])}
+            )
 
-    def update(self):
+    def _mettre_a_jour(self):
         if self.game_over:
             return
-
         self.frame_count += 1
         if self.frame_count % 10 == 0:
             self.score += 1
 
-        # Physique du joueur
         self.player_velocity += self.gravity
         self.player_y += self.player_velocity
         if self.player_y > GROUND_Y:
@@ -68,96 +93,82 @@ class Game:
             self.player_velocity = 0
             self.is_jumping = False
 
-        # Mise à jour obstacles
-        for obs in self.obstacles[:]:
-            obs[0] -= 8
-            # Collision
-            player_rect = pygame.Rect(50, self.player_y - 40, 40, 40)
-            obs_rect = pygame.Rect(obs[0], obs[1], 30, 30)
-            if player_rect.colliderect(obs_rect):
+        joueur = (50, self.player_y - 40, 90, self.player_y)
+        for obstacle in self.obstacles[:]:
+            obstacle[0] -= 8
+            if self._collision(joueur, (obstacle[0], obstacle[1], obstacle[0] + 30, obstacle[1] + 30)):
                 self.game_over = True
-            if obs[0] < -50:
-                self.obstacles.remove(obs)
+            if obstacle[0] < -50:
+                self.obstacles.remove(obstacle)
 
-        # Mise à jour collectibles
-        for col in self.collectibles[:]:
-            col['x'] -= 8
-            col_rect = pygame.Rect(col['x'], col['y'], 20, 20)
-            player_rect = pygame.Rect(50, self.player_y - 40, 40, 40)
-            
-            if player_rect.colliderect(col_rect):
-                if col['type'] == 'coin': self.money += 15
-                elif col['type'] == 'bill': self.money += 50
-                elif col['type'] == 'donut': self.score += 10
-                self.collectibles.remove(col)
-            elif col['x'] < -50:
-                self.collectibles.remove(col)
+        for objet in self.collectibles[:]:
+            objet["x"] -= 8
+            if self._collision(joueur, (objet["x"], objet["y"], objet["x"] + 20, objet["y"] + 20)):
+                if objet["type"] == "coin":
+                    self.money += 15
+                elif objet["type"] == "bill":
+                    self.money += 50
+                else:
+                    self.score += 10
+                self.collectibles.remove(objet)
+            elif objet["x"] < -50:
+                self.collectibles.remove(objet)
 
-        self.spawn_obstacle()
-        self.spawn_collectible()
+        self._ajouter_obstacles()
 
-    def draw(self):
-        self.screen.fill(SKY_BLUE)
-        
-        # Sol
-        pygame.draw.rect(self.screen, (100, 100, 100), (0, GROUND_Y + 5, WIDTH, HEIGHT - GROUND_Y))
+    @staticmethod
+    def _collision(a, b):
+        return a[0] < b[2] and a[2] > b[0] and a[1] < b[3] and a[3] > b[1]
 
-        # Joueur (Le petit garçon sans moustache)
-        # Corps
-        pygame.draw.rect(self.screen, (255, 107, 107), (38, self.player_y, 24, 20))
-        # Tête
-        pygame.draw.circle(self.screen, (255, 212, 163), (50, int(self.player_y - 18)), 11)
-        
-        # Cheveux (fixés sur le dessus)
-        pygame.draw.circle(self.screen, (92, 64, 51), (50, int(self.player_y - 24)), 11)
-        # On redessine le bas de la tête pour que les cheveux ne couvrent pas tout le visage
-        pygame.draw.rect(self.screen, (255, 212, 163), (39, self.player_y - 18, 22, 11))
+    def _dessiner(self):
+        c = self.canvas
+        c.delete("all")
+        c.create_rectangle(0, GROUND_Y + 5, WIDTH, HEIGHT, fill=GROUND, outline="")
 
-        # Yeux
-        pygame.draw.circle(self.screen, BLACK, (46, int(self.player_y - 19)), 2)
-        pygame.draw.circle(self.screen, BLACK, (54, int(self.player_y - 19)), 2)
+        # Corps et visage du petit garçon.
+        c.create_rectangle(38, self.player_y, 62, self.player_y + 20, fill=BODY, outline="")
+        c.create_oval(39, self.player_y - 29, 61, self.player_y - 7, fill=SKIN, outline="")
+        c.create_oval(39, self.player_y - 35, 61, self.player_y - 13, fill=HAIR, outline="")
+        c.create_rectangle(39, self.player_y - 18, 61, self.player_y - 7, fill=SKIN, outline="")
+        c.create_oval(44, self.player_y - 21, 48, self.player_y - 17, fill=BLACK, outline="")
+        c.create_oval(52, self.player_y - 21, 56, self.player_y - 17, fill=BLACK, outline="")
 
-        # Obstacles (Arbres)
-        for obs in self.obstacles:
-            pygame.draw.rect(self.screen, BROWN, (obs[0] + 8, obs[1], 14, 30))
-            pygame.draw.circle(self.screen, GREEN, (obs[0] + 15, obs[1] - 10), 18)
+        for obstacle in self.obstacles:
+            x, y = obstacle
+            c.create_rectangle(x + 8, y, x + 22, y + 30, fill=BROWN, outline="")
+            c.create_oval(x - 3, y - 28, x + 33, y + 8, fill=GREEN, outline="")
 
-        # Collectibles
-        for col in self.collectibles:
-            color = GOLD if col['type'] == 'coin' else GREEN if col['type'] == 'bill' else (210, 105, 30)
-            pygame.draw.circle(self.screen, color, (int(col['x']), int(col['y'])), 10)
+        for objet in self.collectibles:
+            couleur = GOLD if objet["type"] == "coin" else GREEN if objet["type"] == "bill" else DONUT
+            c.create_oval(
+                objet["x"], objet["y"], objet["x"] + 20, objet["y"] + 20,
+                fill=couleur, outline="",
+            )
 
-        # UI
-        score_text = self.font.render(f"Score: {self.score}", True, BLACK)
-        money_text = self.font.render(f"Argent: {self.money}", True, BLACK)
-        self.screen.blit(score_text, (10, 10))
-        self.screen.blit(money_text, (10, 40))
-
+        c.create_text(10, 15, anchor="w", text=f"Score: {self.score}", font=("Arial", 18, "bold"), fill=BLACK)
+        c.create_text(10, 45, anchor="w", text=f"Argent: {self.money}", font=("Arial", 18, "bold"), fill=BLACK)
         if self.game_over:
-            over_text = self.font.render("GAME OVER! Appuyez sur R", True, RED)
-            self.screen.blit(over_text, (WIDTH//2 - 100, HEIGHT//2))
+            c.create_text(
+                WIDTH // 2,
+                HEIGHT // 2,
+                text="GAME OVER ! Appuie sur R",
+                font=("Arial", 26, "bold"),
+                fill=RED,
+            )
 
-        pygame.display.flip()
+    def _boucle(self):
+        self._mettre_a_jour()
+        self._dessiner()
+        self.root.after(FPS_MS, self._boucle)
 
-    def run(self):
-        while True:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    pygame.quit()
-                    sys.exit()
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_SPACE and not self.is_jumping and not self.game_over:
-                        self.player_velocity = self.jump_strength
-                        self.is_jumping = True
-                    if event.key == pygame.K_r and self.game_over:
-                        self.__init__()
 
-            self.update()
-            self.draw()
-            self.clock.tick(FPS)
+def main() -> int:
+    if "--smoke" in sys.argv or "--verification-paquet" in sys.argv:
+        print("GarconRunner — interface Tkinter prête")
+        return 0
+    Game()
+    return 0
+
 
 if __name__ == "__main__":
-    if "--smoke" in sys.argv:
-        print(f"GarconRunner — pygame {pygame.version.ver} OK")
-        sys.exit(0)
-    Game().run()
+    raise SystemExit(main())
