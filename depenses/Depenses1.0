@@ -2,4 +2,5 @@ Depenses 1.0
 Version complete : 1.0.0
 Dossier : depenses
 Point d'entree : depenses/depenses.py
-Paquets : Depenses1.0.exe (Windows), Depenses1.0.pkg (macOS)
+Interface : graphique
+Paquets : Depenses1.0.exe (Windows), Depenses1.0.pkg (macOS universel Intel/Apple Silicon)

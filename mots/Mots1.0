@@ -2,4 +2,5 @@ Mots 1.0
 Version complete : 1.0.0
 Dossier : mots
 Point d'entree : mots/mots.py
-Paquets : Mots1.0.exe (Windows), Mots1.0.pkg (macOS)
+Interface : graphique
+Paquets : Mots1.0.exe (Windows), Mots1.0.pkg (macOS universel Intel/Apple Silicon)

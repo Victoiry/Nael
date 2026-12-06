@@ -143,7 +143,7 @@ SPECS = {
     "renomme": {
         "champs": [
             _champ("dossier", "Dossier", "dossier", "~"),
-            _champ("mode", "Mode", "choix", "trouver", options=["trouver", "numeroter"]),
+            _champ("mode", "Mode", "choix", "numeroter", options=["trouver", "numeroter"]),
             _champ("trouver", "Texte à trouver", defaut=""),
             _champ("remplacer", "Remplacer par", defaut=""),
             _champ("prefixe", "Préfixe de numérotation", defaut="fichier"),

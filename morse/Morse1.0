@@ -2,4 +2,5 @@ Morse 1.0
 Version complete : 1.0.0
 Dossier : morse
 Point d'entree : morse/morse.py
-Paquets : Morse1.0.exe (Windows), Morse1.0.pkg (macOS)
+Interface : graphique
+Paquets : Morse1.0.exe (Windows), Morse1.0.pkg (macOS universel Intel/Apple Silicon)

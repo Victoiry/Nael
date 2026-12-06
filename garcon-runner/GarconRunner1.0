@@ -2,4 +2,5 @@ GarconRunner 1.0
 Version complete : 1.0.0
 Dossier : garcon-runner
 Point d'entree : garcon-runner/garcon runner source.py
-Paquets : GarconRunner1.0.exe (Windows), GarconRunner1.0.pkg (macOS)
+Interface : graphique
+Paquets : GarconRunner1.0.exe (Windows), GarconRunner1.0.pkg (macOS universel Intel/Apple Silicon)

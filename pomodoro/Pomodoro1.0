@@ -2,4 +2,5 @@ Pomodoro 1.0
 Version complete : 1.0.0
 Dossier : pomodoro
 Point d'entree : pomodoro/pomodoro.py
-Paquets : Pomodoro1.0.exe (Windows), Pomodoro1.0.pkg (macOS)
+Interface : graphique
+Paquets : Pomodoro1.0.exe (Windows), Pomodoro1.0.pkg (macOS universel Intel/Apple Silicon)
