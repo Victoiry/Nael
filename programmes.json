@@ -9,7 +9,7 @@
       "entree": "calculette/calculette.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "2 + 3 * (4 - 1)"
@@ -17,7 +17,8 @@
         "contient": [
           "11"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "chrono",
@@ -26,7 +27,7 @@
       "entree": "chrono/chrono.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "aide"
@@ -34,7 +35,8 @@
         "contient": [
           "AIDE"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "compare",
@@ -43,7 +45,7 @@
       "entree": "compare/compare.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "a.txt",
@@ -58,7 +60,8 @@
           "bonjour"
         ],
         "code": 1
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "convertisseur",
@@ -67,7 +70,7 @@
       "entree": "convertisseur/convertisseur.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "5",
@@ -78,7 +81,8 @@
         "contient": [
           "3"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "dates",
@@ -87,12 +91,13 @@
       "entree": "dates/dates.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "maintenant"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "depenses",
@@ -101,13 +106,14 @@
       "entree": "depenses/depenses.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "aide"
         ],
         "dossier_temporaire": true
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "depotscore",
@@ -116,7 +122,7 @@
       "entree": "depotscore/depotscore.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "tests_unitaires": "depotscore/tests",
       "test": {
         "args": [
@@ -125,7 +131,8 @@
         "contient": [
           "1.0.0"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "des",
@@ -134,12 +141,13 @@
       "entree": "des/des.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "2d6+3"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "doublons",
@@ -148,14 +156,15 @@
       "entree": "doublons/doublons.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           ".",
           "--pas-profond"
         ],
         "dossier_temporaire": true
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "encodeur",
@@ -164,7 +173,7 @@
       "entree": "encodeur/encodeur.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "b64",
@@ -174,7 +183,8 @@
         "contient": [
           "Ym9uam91cg=="
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "garcon-runner",
@@ -189,7 +199,8 @@
       ],
       "collecte": [
         "pygame"
-      ]
+      ],
+      "interface": "native"
     },
     {
       "id": "hachage",
@@ -198,7 +209,7 @@
       "entree": "hachage/hachage.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "--texte",
@@ -207,7 +218,8 @@
         "contient": [
           "SHA-256"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "minitodo",
@@ -216,7 +228,7 @@
       "entree": "minitodo/todo.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "aide"
@@ -224,7 +236,8 @@
         "contient": [
           "AIDE"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "morse",
@@ -233,7 +246,7 @@
       "entree": "morse/morse.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "SOS"
@@ -241,7 +254,8 @@
         "contient": [
           "... --- ..."
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "mots",
@@ -250,7 +264,7 @@
       "entree": "mots/mots.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "Bonjour le monde"
@@ -258,7 +272,8 @@
         "contient": [
           "3"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "mots-de-passe",
@@ -267,7 +282,7 @@
       "entree": "mots-de-passe/motdepasse.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "--longueur",
@@ -276,7 +291,8 @@
           "1",
           "--sans-symboles"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "poids-dossiers",
@@ -285,7 +301,7 @@
       "entree": "poids-dossiers/poids-dossiers.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           ".",
@@ -293,7 +309,8 @@
           "1"
         ],
         "dossier_temporaire": true
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "pomodoro",
@@ -302,7 +319,7 @@
       "entree": "pomodoro/pomodoro.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "--travail",
@@ -316,7 +333,8 @@
         "contient": [
           "Bilan"
         ]
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "renomme",
@@ -325,7 +343,7 @@
       "entree": "renomme/renomme.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "--numeroter",
@@ -337,7 +355,8 @@
           "a.txt": "a",
           "b.txt": "b"
         }
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "sauvegarde",
@@ -346,13 +365,14 @@
       "entree": "sauvegarde/sauvegarde.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "--liste"
         ],
         "dossier_temporaire": true
-      }
+      },
+      "interface": "nael"
     },
     {
       "id": "shortaction",
@@ -380,7 +400,8 @@
           "source": "shortaction/translations",
           "destination": "translations"
         }
-      ]
+      ],
+      "interface": "native"
     },
     {
       "id": "sillage",
@@ -407,7 +428,8 @@
         "contient": [
           "1.0.0"
         ]
-      }
+      },
+      "interface": "sillage"
     },
     {
       "id": "tri-fichiers",
@@ -416,13 +438,14 @@
       "entree": "tri-fichiers/tri-fichiers.py",
       "version": "1.0.0",
       "version_courte": "1.0",
-      "type": "console",
+      "type": "gui",
       "test": {
         "args": [
           "."
         ],
         "dossier_temporaire": true
-      }
+      },
+      "interface": "nael"
     }
   ]
 }

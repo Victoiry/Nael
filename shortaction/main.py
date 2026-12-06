@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 
 def main() -> int:
-    if "--verification-paquet" in sys.argv:
+    if "--verification-paquet" in sys.argv or "--smoke" in sys.argv:
         from shortaction.core.i18n import DOSSIER_TRANSLATIONS
         fichiers = sorted(DOSSIER_TRANSLATIONS.glob("*.json"))
         if not fichiers:

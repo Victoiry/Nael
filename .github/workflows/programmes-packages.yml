@@ -23,6 +23,7 @@ permissions:
 env:
   PYTHONUTF8: "1"
   PYTHONIOENCODING: "utf-8"
+  NAEL_UNIVERSEL: "1"
 
 jobs:
   matrice:
@@ -63,32 +64,43 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Installer PyInstaller et les dépendances du programme
+      - name: Installer Python, PyInstaller et les dépendances
         shell: bash
         run: |
           set -o pipefail
           {
-            python -m pip install --upgrade pip pyinstaller
-            python outils/paquets.py installer-dependances --projet "${{ matrix.projet }}"
+            if [ "$RUNNER_OS" = "macOS" ]; then
+              # Python universal2 : le paquet fonctionne sur Mac Intel et Apple Silicon.
+              curl -fsSL "https://www.python.org/ftp/python/3.11.9/python-3.11.9-macos11.pkg" -o "$RUNNER_TEMP/python-nael.pkg"
+              sudo installer -pkg "$RUNNER_TEMP/python-nael.pkg" -target /
+              NAEL_PYTHON=/Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11
+              echo "NAEL_PYTHON=$NAEL_PYTHON" >> "$GITHUB_ENV"
+              "$NAEL_PYTHON" -m pip install --upgrade pip pyinstaller
+              "$NAEL_PYTHON" outils/paquets.py installer-dependances --projet "${{ matrix.projet }}"
+            else
+              echo "NAEL_PYTHON=python" >> "$GITHUB_ENV"
+              python -m pip install --upgrade pip pyinstaller
+              python outils/paquets.py installer-dependances --projet "${{ matrix.projet }}"
+            fi
           } 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Tester le programme source
         shell: bash
         run: |
           set -o pipefail
-          python outils/paquets.py tester-sources --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
+          "$NAEL_PYTHON" outils/paquets.py tester-sources --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Construire le paquet
         shell: bash
         run: |
           set -o pipefail
-          python outils/paquets.py construire --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
+          "$NAEL_PYTHON" outils/paquets.py construire --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Tester l'exécutable produit
         shell: bash
         run: |
           set -o pipefail
-          python outils/paquets.py tester-artefact --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
+          "$NAEL_PYTHON" outils/paquets.py tester-artefact --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Installer et tester le .pkg
         if: runner.os == 'macOS'
@@ -98,7 +110,7 @@ jobs:
           {
             PAQUET=$(find "${{ matrix.projet }}/dist" -maxdepth 1 -name '*.pkg' | head -1)
             sudo installer -pkg "$PAQUET" -target /
-            python3 outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
+            "$NAEL_PYTHON" outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
           } 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Diagnostic si échec
