@@ -15,11 +15,26 @@ donc tu peux fermer le terminal entre deux commandes sans rien perdre.
 """
 
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
 
-FICHIER = Path(__file__).resolve().parent / "chrono.json"
+def _chemin_sauvegarde() -> Path:
+    """Fichier de données persistant, aussi en version compilée."""
+    if getattr(sys, "frozen", False):
+        if os.name == "nt":
+            base = Path(os.environ.get("APPDATA", str(Path.home())))
+        else:
+            base = Path.home() / "Library" / "Application Support"
+        dossier = base / "Nael" / "Chrono"
+    else:
+        dossier = Path(__file__).resolve().parent
+    dossier.mkdir(parents=True, exist_ok=True)
+    return dossier / "chrono.json"
+
+
+FICHIER = _chemin_sauvegarde()
 
 # --- Couleurs du terminal ---
 COULEURS_ON = sys.stdout.isatty()

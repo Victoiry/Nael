@@ -146,20 +146,41 @@ def _tester_tests_unitaires(programme: dict) -> None:
         raise AssertionError((resultat.stdout + resultat.stderr)[-4000:])
 
 
+def _est_application_graphique(programme: dict) -> bool:
+    return programme["type"] in {"gui", "jeu", "web"}
+
+
+def _commande_interface_source(programme: dict) -> list[str] | None:
+    interface = programme.get("interface")
+    if interface == "nael":
+        return [sys.executable, "-m", "nael_ui", "--projet", programme["id"], "--smoke"]
+    if interface == "sillage":
+        return [sys.executable, str(RACINE / "sillage" / "gui.py"), "--smoke"]
+    if programme["id"] == "shortaction":
+        return [sys.executable, str(RACINE / "shortaction" / "main.py"), "--smoke"]
+    if programme["type"] == "jeu":
+        return [sys.executable, str(RACINE / programme["entree"]), "--smoke"]
+    return None
+
+
 def tester_source(programme: dict) -> None:
     _tester_tests_unitaires(programme)
 
     if programme["type"] == "jeu":
         source = RACINE / programme["entree"]
         compile(source.read_text(encoding="utf-8-sig"), str(source), "exec")
-        return
-
-    if programme.get("test"):
+    elif programme.get("test"):
         _tester_commande(
             programme,
             [sys.executable, str(RACINE / programme["entree"])],
             timeout=45,
         )
+
+    commande_interface = _commande_interface_source(programme)
+    if commande_interface:
+        resultat = _executer(commande_interface, env=_environnement(programme), timeout=45)
+        if resultat.returncode:
+            raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
 
 
 def _artefacts(programme: dict) -> tuple[Path, Path | None, Path | None]:
@@ -169,7 +190,7 @@ def _artefacts(programme: dict) -> tuple[Path, Path | None, Path | None]:
     if sys.platform == "win32":
         return dist / f"{base}.exe", None, None
     if sys.platform == "darwin":
-        if programme["type"] in {"gui", "jeu"}:
+        if _est_application_graphique(programme):
             app = dist / f"{base}.app"
             executable = app / "Contents" / "MacOS" / base
             return executable, dist / f"{base}.pkg", app
@@ -208,12 +229,13 @@ def tester_artefact(programme: dict) -> None:
             raise AssertionError(resultat.stdout + resultat.stderr)
         if application and not application.is_dir():
             raise AssertionError(f"application absente : {application}")
+        if os.environ.get("NAEL_UNIVERSEL") == "1":
+            lipo = _executer(["lipo", "-info", str(executable)], timeout=30)
+            info = lipo.stdout + lipo.stderr
+            if lipo.returncode or "x86_64" not in info or "arm64" not in info:
+                raise AssertionError(f"binaire non universel : {info}")
 
-    if programme["type"] == "gui":
-        resultat = _executer([str(executable), "--verification-paquet"], timeout=30)
-        if resultat.returncode:
-            raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
-    elif programme["type"] == "jeu":
+    if _est_application_graphique(programme):
         resultat = _executer([str(executable), "--smoke"], timeout=30)
         if resultat.returncode:
             raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
@@ -224,24 +246,49 @@ def tester_artefact(programme: dict) -> None:
 def _commande_pyinstaller(programme: dict) -> list[str]:
     base = nom_paquet(programme)
     dossier = RACINE / programme["dossier"]
+    interface = programme.get("interface")
+    if interface == "nael":
+        entree = RACINE / "nael_ui" / "__main__.py"
+    elif interface == "sillage":
+        entree = RACINE / "sillage" / "gui.py"
+    else:
+        entree = RACINE / programme["entree"]
+
     commande = [
         sys.executable, "-m", "PyInstaller",
         "--noconfirm", "--clean", "--onefile",
         "--name", base,
         "--distpath", str(dossier / "dist"),
-        "--workpath", str(dossier / "build"),
+        "--workpath", str(dossier / "build" / "pyinstaller"),
         "--specpath", str(dossier),
         "--runtime-hook", str(RACINE / "outils" / "runtime_utf8.py"),
     ]
-    commande.append("--windowed" if programme["type"] in {"gui", "jeu"} else "--console")
+    commande.append("--windowed" if _est_application_graphique(programme) else "--console")
+    if sys.platform == "darwin" and os.environ.get("NAEL_UNIVERSEL") == "1":
+        commande += ["--target-arch", "universal2"]
     for chemin in programme.get("chemins", []):
         commande += ["--paths", str(RACINE / chemin)]
     for donnee in programme.get("donnees", []):
         source = str(RACINE / donnee["source"])
         commande += ["--add-data", f"{source}{os.pathsep}{donnee['destination']}"]
+
+    if interface == "nael":
+        # Le lanceur graphique embarque le moteur, le catalogue et son identité.
+        config = dossier / "build" / "nael_projet.json"
+        config.parent.mkdir(parents=True, exist_ok=True)
+        config.write_text(
+            json.dumps({"projet": programme["id"]}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        commande += [
+            "--add-data", f"{RACINE / 'programmes.json'}{os.pathsep}.",
+            "--add-data", f"{RACINE / programme['entree']}{os.pathsep}programme",
+            "--add-data", f"{config}{os.pathsep}.",
+        ]
+
     for module in programme.get("collecte", []):
         commande += ["--collect-all", module]
-    commande.append(str(RACINE / programme["entree"]))
+    commande.append(str(entree))
     return commande
 
 
@@ -254,7 +301,7 @@ def _construire_pkg_macos(programme: dict) -> None:
     if paquet.exists():
         paquet.unlink()
 
-    if programme["type"] in {"gui", "jeu"}:
+    if _est_application_graphique(programme):
         application = dist / f"{base}.app"
         if not application.is_dir():
             raise SystemExit(f"Application macOS non produite : {application}")
@@ -342,7 +389,7 @@ def tester_installe(programme: dict) -> None:
     base = nom_paquet(programme)
     if sys.platform != "darwin":
         return tester_artefact(programme)
-    if programme["type"] in {"gui", "jeu"}:
+    if _est_application_graphique(programme):
         applications = sorted(Path("/Applications").glob(f"{base}*.app"))
         if not applications:
             raise AssertionError(
@@ -357,11 +404,7 @@ def tester_installe(programme: dict) -> None:
         executable = Path("/usr/local/bin") / base
     if not executable.is_file():
         raise AssertionError(f"programme installé introuvable : {executable}")
-    if programme["type"] == "gui":
-        resultat = _executer([str(executable), "--verification-paquet"], timeout=30)
-        if resultat.returncode:
-            raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
-    elif programme["type"] == "jeu":
+    if _est_application_graphique(programme):
         resultat = _executer([str(executable), "--smoke"], timeout=30)
         if resultat.returncode:
             raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
