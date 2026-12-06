@@ -1,0 +1,428 @@
+{
+  "catalogue": "1.0",
+  "description": "Catalogue des programmes du dépôt Nael. Les paquets sont nommés <Nom><VersionCourte>.exe ou .pkg.",
+  "programmes": [
+    {
+      "id": "calculette",
+      "nom": "Calculette",
+      "dossier": "calculette",
+      "entree": "calculette/calculette.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "2 + 3 * (4 - 1)"
+        ],
+        "contient": [
+          "11"
+        ]
+      }
+    },
+    {
+      "id": "chrono",
+      "nom": "Chrono",
+      "dossier": "chrono",
+      "entree": "chrono/chrono.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "aide"
+        ],
+        "contient": [
+          "AIDE"
+        ]
+      }
+    },
+    {
+      "id": "compare",
+      "nom": "Compare",
+      "dossier": "compare",
+      "entree": "compare/compare.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "a.txt",
+          "b.txt"
+        ],
+        "dossier_temporaire": true,
+        "fichiers": {
+          "a.txt": "bonjour\n",
+          "b.txt": "bonsoir\n"
+        },
+        "contient": [
+          "bonjour"
+        ],
+        "code": 1
+      }
+    },
+    {
+      "id": "convertisseur",
+      "nom": "Convertisseur",
+      "dossier": "convertisseur",
+      "entree": "convertisseur/convertisseur.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "5",
+          "km",
+          "en",
+          "mi"
+        ],
+        "contient": [
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "dates",
+      "nom": "Dates",
+      "dossier": "dates",
+      "entree": "dates/dates.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "maintenant"
+        ]
+      }
+    },
+    {
+      "id": "depenses",
+      "nom": "Depenses",
+      "dossier": "depenses",
+      "entree": "depenses/depenses.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "aide"
+        ],
+        "dossier_temporaire": true
+      }
+    },
+    {
+      "id": "depotscore",
+      "nom": "DepotScore",
+      "dossier": "depotscore",
+      "entree": "depotscore/depotscore.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "tests_unitaires": "depotscore/tests",
+      "test": {
+        "args": [
+          "--version"
+        ],
+        "contient": [
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "id": "des",
+      "nom": "Des",
+      "dossier": "des",
+      "entree": "des/des.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "2d6+3"
+        ]
+      }
+    },
+    {
+      "id": "doublons",
+      "nom": "Doublons",
+      "dossier": "doublons",
+      "entree": "doublons/doublons.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          ".",
+          "--pas-profond"
+        ],
+        "dossier_temporaire": true
+      }
+    },
+    {
+      "id": "encodeur",
+      "nom": "Encodeur",
+      "dossier": "encodeur",
+      "entree": "encodeur/encodeur.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "b64",
+          "enc",
+          "bonjour"
+        ],
+        "contient": [
+          "Ym9uam91cg=="
+        ]
+      }
+    },
+    {
+      "id": "garcon-runner",
+      "nom": "GarconRunner",
+      "dossier": "garcon-runner",
+      "entree": "garcon-runner/garcon runner source.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "jeu",
+      "dependances": [
+        "pygame>=2.5"
+      ],
+      "collecte": [
+        "pygame"
+      ]
+    },
+    {
+      "id": "hachage",
+      "nom": "Hachage",
+      "dossier": "hachage",
+      "entree": "hachage/hachage.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "--texte",
+          "bonjour"
+        ],
+        "contient": [
+          "SHA-256"
+        ]
+      }
+    },
+    {
+      "id": "minitodo",
+      "nom": "MiniToDo",
+      "dossier": "minitodo",
+      "entree": "minitodo/todo.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "aide"
+        ],
+        "contient": [
+          "AIDE"
+        ]
+      }
+    },
+    {
+      "id": "morse",
+      "nom": "Morse",
+      "dossier": "morse",
+      "entree": "morse/morse.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "SOS"
+        ],
+        "contient": [
+          "... --- ..."
+        ]
+      }
+    },
+    {
+      "id": "mots",
+      "nom": "Mots",
+      "dossier": "mots",
+      "entree": "mots/mots.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "Bonjour le monde"
+        ],
+        "contient": [
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "mots-de-passe",
+      "nom": "MotsDePasse",
+      "dossier": "mots-de-passe",
+      "entree": "mots-de-passe/motdepasse.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "--longueur",
+          "12",
+          "--nombre",
+          "1",
+          "--sans-symboles"
+        ]
+      }
+    },
+    {
+      "id": "poids-dossiers",
+      "nom": "PoidsDossiers",
+      "dossier": "poids-dossiers",
+      "entree": "poids-dossiers/poids-dossiers.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          ".",
+          "--profond",
+          "1"
+        ],
+        "dossier_temporaire": true
+      }
+    },
+    {
+      "id": "pomodoro",
+      "nom": "Pomodoro",
+      "dossier": "pomodoro",
+      "entree": "pomodoro/pomodoro.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "--travail",
+          "0.05",
+          "--pause",
+          "0.03",
+          "--cycles",
+          "1",
+          "--silencieux"
+        ],
+        "contient": [
+          "Bilan"
+        ]
+      }
+    },
+    {
+      "id": "renomme",
+      "nom": "Renomme",
+      "dossier": "renomme",
+      "entree": "renomme/renomme.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "--numeroter",
+          "photo",
+          "."
+        ],
+        "dossier_temporaire": true,
+        "fichiers": {
+          "a.txt": "a",
+          "b.txt": "b"
+        }
+      }
+    },
+    {
+      "id": "sauvegarde",
+      "nom": "Sauvegarde",
+      "dossier": "sauvegarde",
+      "entree": "sauvegarde/sauvegarde.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "--liste"
+        ],
+        "dossier_temporaire": true
+      }
+    },
+    {
+      "id": "shortaction",
+      "nom": "ShortAction",
+      "dossier": "shortaction",
+      "entree": "shortaction/main.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "gui",
+      "tests_unitaires": "shortaction/tests",
+      "pythonpath": "shortaction/src",
+      "dependances": [
+        "PySide6>=6.5"
+      ],
+      "dependances_macos": [
+        "pyobjc-core>=10.0",
+        "pyobjc-framework-Quartz>=10.0",
+        "pyobjc-framework-Cocoa>=10.0"
+      ],
+      "chemins": [
+        "shortaction/src"
+      ],
+      "donnees": [
+        {
+          "source": "shortaction/translations",
+          "destination": "translations"
+        }
+      ]
+    },
+    {
+      "id": "sillage",
+      "nom": "Sillage",
+      "dossier": "sillage",
+      "entree": "sillage/main.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "web",
+      "tests_unitaires": "sillage/tests",
+      "chemins": [
+        "sillage/src"
+      ],
+      "donnees": [
+        {
+          "source": "sillage/src/sillage/web",
+          "destination": "sillage/web"
+        }
+      ],
+      "test": {
+        "args": [
+          "--version"
+        ],
+        "contient": [
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "id": "tri-fichiers",
+      "nom": "TriFichiers",
+      "dossier": "tri-fichiers",
+      "entree": "tri-fichiers/tri-fichiers.py",
+      "version": "1.0.0",
+      "version_courte": "1.0",
+      "type": "console",
+      "test": {
+        "args": [
+          "."
+        ],
+        "dossier_temporaire": true
+      }
+    }
+  ]
+}

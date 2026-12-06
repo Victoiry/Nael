@@ -157,4 +157,9 @@ class Game:
             self.clock.tick(FPS)
 
 if __name__ == "__main__":
+    if "--smoke" in sys.argv:
+        pygame.init()
+        print(f"GarconRunner — pygame {pygame.version.ver} OK")
+        pygame.quit()
+        sys.exit(0)
     Game().run()

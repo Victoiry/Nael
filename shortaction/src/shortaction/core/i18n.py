@@ -10,6 +10,7 @@ clé elle-même — l'application reste fonctionnelle quelle que soit la langue.
 """
 
 import json
+import sys
 from pathlib import Path
 
 LANGUES = {
@@ -21,8 +22,22 @@ LANGUES = {
     "de": "Deutsch",
 }
 
-# src/shortaction/core/i18n.py -> parents[3] = racine du projet ShortAction
-DOSSIER_TRANSLATIONS = Path(__file__).resolve().parents[3] / "translations"
+def _trouver_dossier_translations() -> Path:
+    """Trouve les JSON aussi bien en source qu'avec PyInstaller."""
+    candidats = []
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        candidats.append(Path(sys._MEIPASS) / "translations")
+        candidats.append(Path(sys._MEIPASS) / "shortaction" / "translations")
+    # src/shortaction/core/i18n.py -> parents[3] = racine du projet ShortAction
+    candidats.append(Path(__file__).resolve().parents[3] / "translations")
+    candidats.append(Path(__file__).resolve().parents[2] / "translations")
+    for candidat in candidats:
+        if candidat.is_dir():
+            return candidat
+    return candidats[0]
+
+
+DOSSIER_TRANSLATIONS = _trouver_dossier_translations()
 
 
 class Traducteur:
