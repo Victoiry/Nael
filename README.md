@@ -49,15 +49,20 @@ python outils/paquets.py tester-sources
 python outils/paquets.py construire --projet calculette
 ```
 
+Tous les programmes possèdent une **interface graphique** : formulaires Tkinter
+pour les outils, tableau de bord pour Sillage, interfaces natives pour ShortAction
+et GarconRunner. Aucun lanceur terminal n'est nécessaire.
+
 La CI **📦 Paquets des programmes** produit pour chacun :
 
 | Plateforme | Paquet |
 |---|---|
 | 🪟 Windows | `<NomDuProjet>1.0.exe` |
-| 🍎 macOS | `<NomDuProjet>1.0.pkg` |
+| 🍎 macOS (Intel **et** Apple Silicon) | `<NomDuProjet>1.0.pkg` |
 
-Chaque exécutable est lancé et testé avant publication. Les paquets sont disponibles
-dans les artefacts de la CI et, lors d'une publication, dans la release
+Les paquets macOS sont **universels (universal2)**. Chaque application est
+installée dans `/Applications` puis testée avant publication. Les paquets sont
+disponibles dans les artefacts de la CI et, lors d'une publication, dans la release
 [`programmes-v1.0`](https://github.com/Victoiry/Nael/releases/tag/programmes-v1.0).
 
 ## ⬇️ Téléchargements (Mini To-Do, prêts à l'emploi)

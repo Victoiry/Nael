@@ -62,8 +62,9 @@ def generer_versions() -> None:
             f"Version complete : {programme['version']}\n"
             f"Dossier : {programme['dossier']}\n"
             f"Point d'entree : {programme['entree']}\n"
+            f"Interface : graphique\n"
             f"Paquets : {nom_paquet(programme)}.exe (Windows), "
-            f"{nom_paquet(programme)}.pkg (macOS)\n"
+            f"{nom_paquet(programme)}.pkg (macOS universel Intel/Apple Silicon)\n"
         )
         chemin.write_text(contenu, encoding="utf-8")
         print(f"✓ {chemin.relative_to(RACINE)}")

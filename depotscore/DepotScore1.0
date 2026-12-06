@@ -2,4 +2,5 @@ DepotScore 1.0
 Version complete : 1.0.0
 Dossier : depotscore
 Point d'entree : depotscore/depotscore.py
-Paquets : DepotScore1.0.exe (Windows), DepotScore1.0.pkg (macOS)
+Interface : graphique
+Paquets : DepotScore1.0.exe (Windows), DepotScore1.0.pkg (macOS universel Intel/Apple Silicon)

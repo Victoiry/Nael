@@ -165,9 +165,11 @@ jobs:
           if ! gh release view programmes-v1.0 >/dev/null 2>&1; then
             gh release create programmes-v1.0 \
               --title "📦 Programmes Nael 1.0" \
-              --notes "Paquets Windows (.exe) et macOS (.pkg) des 23 programmes du dépôt. Chaque programme est testé avant publication. Voir le dossier de chaque projet pour son fichier de version." \
+              --notes "Applications graphiques des 23 programmes : .exe Windows et .pkg macOS universel (Intel et Apple Silicon). Chaque application est testée avant publication." \
               --target "${{ github.sha }}"
           fi
+          gh release edit programmes-v1.0 \
+            --notes "Applications graphiques des 23 programmes : .exe Windows et .pkg macOS universel (Intel et Apple Silicon). Chaque application est testée avant publication."
           find dist-files -type f \( -name '*.exe' -o -name '*.pkg' \) -print0 \
             | xargs -0 -r gh release upload programmes-v1.0 --clobber
           echo "=== Paquets publiés ==="

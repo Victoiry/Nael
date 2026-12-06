@@ -2,4 +2,5 @@ ShortAction 1.0
 Version complete : 1.0.0
 Dossier : shortaction
 Point d'entree : shortaction/main.py
-Paquets : ShortAction1.0.exe (Windows), ShortAction1.0.pkg (macOS)
+Interface : graphique
+Paquets : ShortAction1.0.exe (Windows), ShortAction1.0.pkg (macOS universel Intel/Apple Silicon)
