@@ -20,6 +20,10 @@ on:
 permissions:
   contents: write
 
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
 jobs:
   matrice:
     name: 🧮 Préparer la matrice
@@ -62,20 +66,29 @@ jobs:
       - name: Installer PyInstaller et les dépendances du programme
         shell: bash
         run: |
-          python -m pip install --upgrade pip pyinstaller
-          python outils/paquets.py installer-dependances --projet "${{ matrix.projet }}"
+          set -o pipefail
+          {
+            python -m pip install --upgrade pip pyinstaller
+            python outils/paquets.py installer-dependances --projet "${{ matrix.projet }}"
+          } 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Tester le programme source
         shell: bash
-        run: python outils/paquets.py tester-sources --projet "${{ matrix.projet }}"
+        run: |
+          set -o pipefail
+          python outils/paquets.py tester-sources --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Construire le paquet
         shell: bash
-        run: python outils/paquets.py construire --projet "${{ matrix.projet }}"
+        run: |
+          set -o pipefail
+          python outils/paquets.py construire --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Tester l'exécutable produit
         shell: bash
-        run: python outils/paquets.py tester-artefact --projet "${{ matrix.projet }}"
+        run: |
+          set -o pipefail
+          python outils/paquets.py tester-artefact --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Installer et tester le .pkg
         if: runner.os == 'macOS'
@@ -84,6 +97,20 @@ jobs:
           PAQUET=$(find "${{ matrix.projet }}/dist" -maxdepth 1 -name '*.pkg' | head -1)
           sudo installer -pkg "$PAQUET" -target /
           python3 outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
+
+      - name: Diagnostic si échec
+        if: failure()
+        shell: bash
+        run: |
+          python - <<'PYLOG'
+          import os
+          from pathlib import Path
+          log = Path(os.environ["RUNNER_TEMP"]) / "nael-etape.log"
+          if log.exists():
+              tail = log.read_text(errors="replace")[-3000:]
+              tail = tail.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error::{tail}")
+          PYLOG
 
       - name: Publier l'artefact de build
         uses: actions/upload-artifact@v4
