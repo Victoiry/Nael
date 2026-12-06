@@ -94,9 +94,12 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          PAQUET=$(find "${{ matrix.projet }}/dist" -maxdepth 1 -name '*.pkg' | head -1)
-          sudo installer -pkg "$PAQUET" -target /
-          python3 outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
+          set -o pipefail
+          {
+            PAQUET=$(find "${{ matrix.projet }}/dist" -maxdepth 1 -name '*.pkg' | head -1)
+            sudo installer -pkg "$PAQUET" -target /
+            python3 outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
+          } 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
 
       - name: Diagnostic si échec
         if: failure()
