@@ -31,7 +31,34 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `sillage/` | 🌊 **Sillage** — mémorisation par répétition espacée (app web locale, Python) |
 
 💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
-Exception : `shortaction/`, une vraie application de bureau (PySide6, voir son dossier).
+Exceptions : `shortaction/` (PySide6), `garcon-runner/` (pygame) et `sillage/` (application web locale).
+
+## 🏷️ Versions et paquets
+
+Chaque programme reste dans son dossier et possède un **fichier de version** nommé
+`<NomDuProjet><Version>`, par exemple `calculette/Calculette1.0` ou
+`shortaction/ShortAction1.0`.
+
+Le catalogue [`programmes.json`](programmes.json) décrit les 23 programmes et leurs
+points d'entrée. Le script `outils/paquets.py` permet de tout tester et de construire
+les paquets :
+
+```bash
+python outils/paquets.py lister
+python outils/paquets.py tester-sources
+python outils/paquets.py construire --projet calculette
+```
+
+La CI **📦 Paquets des programmes** produit pour chacun :
+
+| Plateforme | Paquet |
+|---|---|
+| 🪟 Windows | `<NomDuProjet>1.0.exe` |
+| 🍎 macOS | `<NomDuProjet>1.0.pkg` |
+
+Chaque exécutable est lancé et testé avant publication. Les paquets sont disponibles
+dans les artefacts de la CI et, lors d'une publication, dans la release
+[`programmes-v1.0`](https://github.com/Victoiry/Nael/releases/tag/programmes-v1.0).
 
 ## ⬇️ Téléchargements (Mini To-Do, prêts à l'emploi)
 

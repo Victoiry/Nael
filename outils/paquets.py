@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Catalogue, tests et construction des paquets des programmes de Nael.
+
+Commandes :
+    python outils/paquets.py lister
+    python outils/paquets.py matrice
+    python outils/paquets.py generer-versions
+    python outils/paquets.py tester-sources [--projet ID]
+    python outils/paquets.py construire --projet ID
+    python outils/paquets.py tester-artefact --projet ID
+
+Les exécutables Windows (.exe) et les installateurs macOS (.pkg) sont
+produits dans le dossier ``dist/`` de chaque projet par GitHub Actions.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[1]
+FICHIER_CATALOGUE = RACINE / "programmes.json"
+
+
+def catalogue() -> dict:
+    return json.loads(FICHIER_CATALOGUE.read_text(encoding="utf-8"))
+
+
+def programmes() -> list[dict]:
+    return catalogue()["programmes"]
+
+
+def trouver(projet: str) -> dict:
+    for programme in programmes():
+        if programme["id"] == projet:
+            return programme
+    raise SystemExit(f"Projet inconnu : {projet}")
+
+
+def nom_paquet(programme: dict) -> str:
+    """Nom demandé : <NomDuProjet><VersionCourte>, ex. Calculette1.0."""
+    return f"{programme['nom']}{programme['version_courte']}"
+
+
+def chemin_version(programme: dict) -> Path:
+    return RACINE / programme["dossier"] / nom_paquet(programme)
+
+
+def generer_versions() -> None:
+    for programme in programmes():
+        chemin = chemin_version(programme)
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        contenu = (
+            f"{programme['nom']} {programme['version_courte']}\n"
+            f"Version complete : {programme['version']}\n"
+            f"Dossier : {programme['dossier']}\n"
+            f"Point d'entree : {programme['entree']}\n"
+            f"Paquets : {nom_paquet(programme)}.exe (Windows), "
+            f"{nom_paquet(programme)}.pkg (macOS)\n"
+        )
+        chemin.write_text(contenu, encoding="utf-8")
+        print(f"✓ {chemin.relative_to(RACINE)}")
+
+
+def verifier_versions() -> None:
+    manquants = [str(chemin_version(p).relative_to(RACINE)) for p in programmes()
+                 if not chemin_version(p).is_file()]
+    if manquants:
+        raise SystemExit("Fichiers de version manquants : " + ", ".join(manquants))
+    print(f"✓ {len(programmes())} fichiers de version présents")
+
+
+def _environnement(programme: dict | None = None) -> dict:
+    env = os.environ.copy()
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["NO_COLOR"] = "1"
+    env.setdefault("SDL_VIDEODRIVER", "dummy")
+    env.setdefault("SDL_AUDIODRIVER", "dummy")
+    env.setdefault("QT_QPA_PLATFORM", "offscreen")
+    if programme and programme.get("pythonpath"):
+        env["PYTHONPATH"] = str(RACINE / programme["pythonpath"])
+    return env
+
+
+def _executer(commande: list[str], *, cwd: Path | None = None,
+              env: dict | None = None, timeout: int = 30) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        commande,
+        cwd=str(cwd or RACINE),
+        env=env,
+        input="",
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout,
+    )
+
+
+def _preparer_dossier_test(programme: dict, dossier: Path) -> None:
+    for nom, contenu in programme.get("test", {}).get("fichiers", {}).items():
+        (dossier / nom).write_text(contenu, encoding="utf-8")
+
+
+def _tester_commande(programme: dict, commande: list[str], *, timeout: int = 30) -> None:
+    test = programme.get("test", {})
+    with tempfile.TemporaryDirectory(prefix=f"nael-{programme['id']}-") as temporaire:
+        dossier = Path(temporaire)
+        _preparer_dossier_test(programme, dossier)
+        cwd = dossier if test.get("dossier_temporaire") or test.get("fichiers") else RACINE
+        resultat = _executer(
+            commande + [str(a) for a in test.get("args", [])],
+            cwd=cwd,
+            env=_environnement(programme),
+            timeout=timeout,
+        )
+        sortie = resultat.stdout + resultat.stderr
+        attendu = test.get("code", 0)
+        if resultat.returncode != attendu:
+            raise AssertionError(
+                f"code {resultat.returncode} (attendu {attendu})\n{sortie[-3000:]}"
+            )
+        for texte in test.get("contient", []):
+            if texte.lower() not in sortie.lower():
+                raise AssertionError(f"« {texte} » absent de la sortie\n{sortie[-3000:]}")
+
+
+def _tester_tests_unitaires(programme: dict) -> None:
+    chemin = programme.get("tests_unitaires")
+    if not chemin:
+        return
+    resultat = _executer(
+        [sys.executable, "-m", "unittest", "discover", "-s", chemin],
+        env=_environnement(programme),
+        timeout=180,
+    )
+    if resultat.returncode:
+        raise AssertionError((resultat.stdout + resultat.stderr)[-4000:])
+
+
+def tester_source(programme: dict) -> None:
+    _tester_tests_unitaires(programme)
+
+    if programme["type"] == "jeu":
+        source = RACINE / programme["entree"]
+        compile(source.read_text(encoding="utf-8-sig"), str(source), "exec")
+        return
+
+    if programme.get("test"):
+        _tester_commande(
+            programme,
+            [sys.executable, str(RACINE / programme["entree"])],
+            timeout=45,
+        )
+
+
+def _artefacts(programme: dict) -> tuple[Path, Path | None, Path | None]:
+    """Renvoie (artefact exécutable, paquet macOS, application macOS)."""
+    base = nom_paquet(programme)
+    dist = RACINE / programme["dossier"] / "dist"
+    if sys.platform == "win32":
+        return dist / f"{base}.exe", None, None
+    if sys.platform == "darwin":
+        if programme["type"] in {"gui", "jeu"}:
+            app = dist / f"{base}.app"
+            executable = app / "Contents" / "MacOS" / base
+            return executable, dist / f"{base}.pkg", app
+        return dist / base, dist / f"{base}.pkg", None
+    return dist / base, None, None
+
+
+def _tester_lancement_graphique(executable: Path) -> None:
+    """Un programme graphique/jeu est valide s'il reste actif 5 secondes."""
+    processus = subprocess.Popen(
+        [str(executable)],
+        cwd=str(RACINE),
+        env=_environnement(),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        sortie, erreurs = processus.communicate(timeout=6)
+        texte = (sortie + erreurs).decode("utf-8", errors="replace")
+        if processus.returncode != 0:
+            raise AssertionError(f"arrêt immédiat, code {processus.returncode}\n{texte[-3000:]}")
+    except subprocess.TimeoutExpired:
+        processus.kill()
+        processus.wait()
+
+
+def tester_artefact(programme: dict) -> None:
+    executable, paquet, application = _artefacts(programme)
+    if not executable.is_file() or executable.stat().st_size == 0:
+        raise AssertionError(f"exécutable absent ou vide : {executable}")
+    if sys.platform == "darwin":
+        if not paquet or not paquet.is_file() or paquet.stat().st_size == 0:
+            raise AssertionError(f"paquet .pkg absent ou vide : {paquet}")
+        resultat = _executer(["pkgutil", "--payload-files", str(paquet)], timeout=60)
+        if resultat.returncode:
+            raise AssertionError(resultat.stdout + resultat.stderr)
+        if application and not application.is_dir():
+            raise AssertionError(f"application absente : {application}")
+
+    if programme["type"] == "gui":
+        resultat = _executer([str(executable), "--verification-paquet"], timeout=30)
+        if resultat.returncode:
+            raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
+    elif programme["type"] == "jeu":
+        resultat = _executer([str(executable), "--smoke"], timeout=30)
+        if resultat.returncode:
+            raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
+    elif programme.get("test"):
+        _tester_commande(programme, [str(executable)], timeout=45)
+
+
+def _commande_pyinstaller(programme: dict) -> list[str]:
+    base = nom_paquet(programme)
+    dossier = RACINE / programme["dossier"]
+    commande = [
+        sys.executable, "-m", "PyInstaller",
+        "--noconfirm", "--clean", "--onefile",
+        "--name", base,
+        "--distpath", str(dossier / "dist"),
+        "--workpath", str(dossier / "build"),
+        "--specpath", str(dossier),
+    ]
+    commande.append("--windowed" if programme["type"] in {"gui", "jeu"} else "--console")
+    for chemin in programme.get("chemins", []):
+        commande += ["--paths", str(RACINE / chemin)]
+    for donnee in programme.get("donnees", []):
+        source = str(RACINE / donnee["source"])
+        commande += ["--add-data", f"{source}{os.pathsep}{donnee['destination']}"]
+    for module in programme.get("collecte", []):
+        commande += ["--collect-all", module]
+    commande.append(str(RACINE / programme["entree"]))
+    return commande
+
+
+def _construire_pkg_macos(programme: dict) -> None:
+    base = nom_paquet(programme)
+    dossier = RACINE / programme["dossier"]
+    dist = dossier / "dist"
+    paquet = dist / f"{base}.pkg"
+    identifiant = f"fr.victoiry.nael.{programme['id']}"
+    if paquet.exists():
+        paquet.unlink()
+
+    if programme["type"] in {"gui", "jeu"}:
+        application = dist / f"{base}.app"
+        if not application.is_dir():
+            raise SystemExit(f"Application macOS non produite : {application}")
+        subprocess.run([
+            "pkgbuild", "--component", str(application),
+            "--install-location", "/Applications",
+            "--identifier", identifiant,
+            "--version", programme["version"],
+            str(paquet),
+        ], check=True)
+        return
+
+    executable = dist / base
+    if not executable.is_file():
+        raise SystemExit(f"Exécutable macOS non produit : {executable}")
+    racine_paquet = dist / "pkg-root"
+    if racine_paquet.exists():
+        shutil.rmtree(racine_paquet)
+    destination = racine_paquet / "usr" / "local" / "bin"
+    destination.mkdir(parents=True)
+    cible = destination / base
+    shutil.copy2(executable, cible)
+    cible.chmod(0o755)
+    subprocess.run([
+        "pkgbuild", "--root", str(racine_paquet),
+        "--install-location", "/",
+        "--identifier", identifiant,
+        "--version", programme["version"],
+        str(paquet),
+    ], check=True)
+    shutil.rmtree(racine_paquet)
+
+
+def construire(programme: dict) -> None:
+    verifier_versions()
+    subprocess.run(_commande_pyinstaller(programme), cwd=str(RACINE), check=True)
+    if sys.platform == "darwin":
+        _construire_pkg_macos(programme)
+    executable, paquet, _ = _artefacts(programme)
+    print(f"✓ {executable.relative_to(RACINE)}")
+    if paquet:
+        print(f"✓ {paquet.relative_to(RACINE)}")
+
+
+def installer_dependances(programme: dict) -> None:
+    dependances = list(programme.get("dependances", []))
+    if sys.platform == "darwin":
+        dependances += programme.get("dependances_macos", [])
+    if dependances:
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", *dependances],
+            cwd=str(RACINE),
+            check=True,
+        )
+    print(f"✓ dépendances de {programme['id']}")
+
+
+def tester_installe(programme: dict) -> None:
+    """Teste le programme après installation du .pkg (macOS)."""
+    base = nom_paquet(programme)
+    if sys.platform != "darwin":
+        return tester_artefact(programme)
+    if programme["type"] in {"gui", "jeu"}:
+        executable = Path("/Applications") / f"{base}.app" / "Contents" / "MacOS" / base
+    else:
+        executable = Path("/usr/local/bin") / base
+    if not executable.is_file():
+        raise AssertionError(f"programme installé introuvable : {executable}")
+    if programme["type"] == "gui":
+        resultat = _executer([str(executable), "--verification-paquet"], timeout=30)
+        if resultat.returncode:
+            raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
+    elif programme["type"] == "jeu":
+        resultat = _executer([str(executable), "--smoke"], timeout=30)
+        if resultat.returncode:
+            raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
+    elif programme.get("test"):
+        _tester_commande(programme, [str(executable)], timeout=45)
+
+
+def main() -> int:
+    parseur = argparse.ArgumentParser(description=__doc__)
+    sous = parseur.add_subparsers(dest="commande", required=True)
+    sous.add_parser("lister")
+    sous.add_parser("matrice")
+    sous.add_parser("generer-versions")
+    sous.add_parser("verifier-versions")
+    for nom in ("tester-sources", "construire", "tester-artefact",
+                "installer-dependances", "tester-installe"):
+        p = sous.add_parser(nom)
+        p.add_argument("--projet", help="identifiant du projet (défaut : tous)")
+    args = parseur.parse_args()
+
+    if args.commande == "lister":
+        for programme in programmes():
+            print(f"{programme['id']:16} {nom_paquet(programme):24} {programme['type']}")
+        return 0
+    if args.commande == "matrice":
+        print(json.dumps({"projet": [p["id"] for p in programmes()]}))
+        return 0
+    if args.commande == "generer-versions":
+        generer_versions()
+        return 0
+    if args.commande == "verifier-versions":
+        verifier_versions()
+        return 0
+
+    selection = [trouver(args.projet)] if args.projet else programmes()
+    echecs = []
+    for programme in selection:
+        try:
+            if args.commande == "tester-sources":
+                tester_source(programme)
+            elif args.commande == "construire":
+                construire(programme)
+            elif args.commande == "tester-artefact":
+                tester_artefact(programme)
+            elif args.commande == "installer-dependances":
+                installer_dependances(programme)
+            elif args.commande == "tester-installe":
+                tester_installe(programme)
+            print(f"✓ {programme['id']} — {args.commande}")
+        except Exception as erreur:  # noqa: BLE001 — rapport lisible en CI
+            echecs.append(programme["id"])
+            print(f"✖ {programme['id']} — {erreur}", file=sys.stderr)
+    if echecs:
+        print("Échecs : " + ", ".join(echecs), file=sys.stderr)
+        return 1
+    print(f"✓ {len(selection)} programme(s) — {args.commande}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

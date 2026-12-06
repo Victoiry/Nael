@@ -15,6 +15,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 
 def main() -> int:
+    if "--verification-paquet" in sys.argv:
+        from shortaction.core.i18n import DOSSIER_TRANSLATIONS
+        fichiers = sorted(DOSSIER_TRANSLATIONS.glob("*.json"))
+        if not fichiers:
+            print(f"Traductions introuvables : {DOSSIER_TRANSLATIONS}", file=sys.stderr)
+            return 1
+        print(f"ShortAction {__import__('shortaction').__version__} — "
+              f"{len(fichiers)} traductions OK")
+        return 0
+
     if "--debug" in sys.argv:
         import logging
         logging.basicConfig(level=logging.DEBUG)
