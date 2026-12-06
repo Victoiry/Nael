@@ -31,7 +31,7 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `sillage/` | 🌊 **Sillage** — mémorisation par répétition espacée (app web locale, Python) |
 
 💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
-Exceptions : `shortaction/` (PySide6), `garcon-runner/` (pygame) et `sillage/` (application web locale).
+Exceptions : `shortaction/` (PySide6) et `sillage/` (application web locale).
 
 ## 🏷️ Versions et paquets
 
@@ -50,8 +50,8 @@ python outils/paquets.py construire --projet calculette
 ```
 
 Tous les programmes possèdent une **interface graphique** : formulaires Tkinter
-pour les outils, tableau de bord pour Sillage, interfaces natives pour ShortAction
-et GarconRunner. Aucun lanceur terminal n'est nécessaire.
+pour les outils et le jeu GarconRunner, tableau de bord pour Sillage,
+interface native pour ShortAction. Aucun lanceur terminal n'est nécessaire.
 
 La CI **📦 Paquets des programmes** produit pour chacun :
 
