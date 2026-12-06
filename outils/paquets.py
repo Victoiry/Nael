@@ -317,7 +317,16 @@ def tester_installe(programme: dict) -> None:
     if sys.platform != "darwin":
         return tester_artefact(programme)
     if programme["type"] in {"gui", "jeu"}:
-        executable = Path("/Applications") / f"{base}.app" / "Contents" / "MacOS" / base
+        applications = sorted(Path("/Applications").glob(f"{base}*.app"))
+        if not applications:
+            raise AssertionError(
+                f"application installée introuvable : /Applications/{base}*.app"
+            )
+        dossier_macos = applications[0] / "Contents" / "MacOS"
+        executables = [p for p in dossier_macos.iterdir() if p.is_file()] if dossier_macos.is_dir() else []
+        if not executables:
+            raise AssertionError(f"exécutable installé introuvable dans {dossier_macos}")
+        executable = executables[0]
     else:
         executable = Path("/usr/local/bin") / base
     if not executable.is_file():
