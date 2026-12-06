@@ -257,13 +257,22 @@ def _construire_pkg_macos(programme: dict) -> None:
         application = dist / f"{base}.app"
         if not application.is_dir():
             raise SystemExit(f"Application macOS non produite : {application}")
+        # Un paquet « root » installe toujours exactement dans
+        # /Applications/<app>, sans relocalisation par macOS.
+        racine_paquet = dist / "pkg-root"
+        if racine_paquet.exists():
+            shutil.rmtree(racine_paquet)
+        destination = racine_paquet / "Applications"
+        destination.mkdir(parents=True)
+        shutil.copytree(application, destination / application.name, symlinks=True)
         subprocess.run([
-            "pkgbuild", "--component", str(application),
-            "--install-location", "/Applications",
+            "pkgbuild", "--root", str(racine_paquet),
+            "--install-location", "/",
             "--identifier", identifiant,
             "--version", programme["version"],
             str(paquet),
         ], check=True)
+        shutil.rmtree(racine_paquet)
         return
 
     executable = dist / base
