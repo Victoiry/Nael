@@ -230,6 +230,7 @@ def _commande_pyinstaller(programme: dict) -> list[str]:
         "--distpath", str(dossier / "dist"),
         "--workpath", str(dossier / "build"),
         "--specpath", str(dossier),
+        "--runtime-hook", str(RACINE / "outils" / "runtime_utf8.py"),
     ]
     commande.append("--windowed" if programme["type"] in {"gui", "jeu"} else "--console")
     for chemin in programme.get("chemins", []):
