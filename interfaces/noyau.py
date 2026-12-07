@@ -9,9 +9,13 @@ import os
 import runpy
 import shlex
 import sys
+import threading
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
+# Les moteurs historiques utilisent sys.argv, le dossier courant et stdout :
+# un verrou évite que deux clics rapides mélangent deux exécutions.
+_VERROU_EXECUTION = threading.RLock()
 
 
 def racine_ressources() -> Path:
@@ -83,23 +87,24 @@ def executer(projet: str, valeurs: dict) -> tuple[int, str]:
     script = chemin_script(projet)
     arguments = construire_arguments(projet, valeurs)
     sortie = io.StringIO()
-    ancien_argv = sys.argv
-    ancien_cwd = Path.cwd()
-    code = 0
-    try:
-        sys.argv = [str(script), *arguments]
-        # Les outils de fichiers travaillent dans le dossier choisi par
-        # l'utilisateur via leurs arguments, pas dans le bundle.
-        os.chdir(Path.home())
-        with contextlib.redirect_stdout(sortie), contextlib.redirect_stderr(sortie):
-            try:
-                runpy.run_path(str(script), run_name="__main__")
-            except SystemExit as sortie_systeme:
-                code = int(sortie_systeme.code or 0)
-            except Exception as erreur:  # noqa: BLE001 — affiché dans l'interface
-                code = 1
-                print(f"✖ {type(erreur).__name__} : {erreur}")
-    finally:
-        sys.argv = ancien_argv
-        os.chdir(ancien_cwd)
-    return code, sortie.getvalue()
+    with _VERROU_EXECUTION:
+        ancien_argv = sys.argv
+        ancien_cwd = Path.cwd()
+        code = 0
+        try:
+            sys.argv = [str(script), *arguments]
+            # Les outils de fichiers travaillent dans le dossier choisi par
+            # l'utilisateur via leurs arguments, pas dans le bundle.
+            os.chdir(Path.home())
+            with contextlib.redirect_stdout(sortie), contextlib.redirect_stderr(sortie):
+                try:
+                    runpy.run_path(str(script), run_name="__main__")
+                except SystemExit as sortie_systeme:
+                    code = int(sortie_systeme.code or 0)
+                except Exception as erreur:  # noqa: BLE001 — affiché dans l'interface
+                    code = 1
+                    print(f"✖ {type(erreur).__name__} : {erreur}")
+        finally:
+            sys.argv = ancien_argv
+            os.chdir(ancien_cwd)
+        return code, sortie.getvalue()

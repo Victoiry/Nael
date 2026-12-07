@@ -9,6 +9,7 @@ if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
 
 from interfaces.aide import GUIDES  # noqa: E402
+from interfaces.marque import NOMS_AFFICHES  # noqa: E402
 from interfaces.noyau import charger_catalogue  # noqa: E402
 
 ICONES = {
@@ -37,13 +38,6 @@ ICONES = {
     "tri-fichiers": "🗂️",
 }
 
-NOMS_AFFICHES = {
-    "minitodo": "Mini To-Do",
-    "mots-de-passe": "Mots de passe",
-    "poids-dossiers": "Poids-dossiers",
-    "garcon-runner": "Petit Garçon Runner",
-    "tri-fichiers": "Tri-fichiers",
-}
 
 
 def main() -> None:

@@ -49,6 +49,33 @@ class Game:
             highlightthickness=0,
         )
         self.canvas.pack()
+
+        barre = tk.Frame(self.root, background="#0f172a")
+        barre.pack(fill="x")
+        tk.Label(
+            barre,
+            text="Espace : sauter  ·  R : recommencer",
+            background="#0f172a",
+            foreground="#e2e8f0",
+            font=("TkDefaultFont", 11),
+        ).pack(side="left", padx=14, pady=8)
+        self.bouton_guide = tk.Button(
+            barre,
+            text="?  Guide",
+            command=self._ouvrir_guide,
+            background="#1e293b",
+            foreground="white",
+            activebackground="#334155",
+            activeforeground="white",
+            relief="flat",
+            bd=0,
+            padx=12,
+            pady=5,
+            cursor="hand2",
+            takefocus=0,
+        )
+        self.bouton_guide.pack(side="right", padx=12, pady=6)
+        self.guide_disponible = True
         self.root.bind("<space>", self.sauter)
         self.root.bind("r", self.recommencer)
         self.root.bind("R", self.recommencer)
@@ -90,6 +117,7 @@ class Game:
         self.score = 0
         self.money = 0
         self.game_over = False
+        self.en_pause = False
         self.frame_count = 0
         self.obstacles = []
         self.collectibles = []
@@ -111,8 +139,31 @@ class Game:
                 {"x": WIDTH, "y": GROUND_Y - 50, "type": random.choice(["coin", "bill", "donut"])}
             )
 
+    def _ouvrir_guide(self):
+        from tkinter import messagebox
+        from interfaces.aide import guide
+
+        notice = guide("garcon-runner")
+        texte = notice["resume"] + "\n\n"
+        texte += "\n".join(
+            f"{numero}. {etape}"
+            for numero, etape in enumerate(notice["etapes"], 1)
+        )
+        texte += "\n\nExemple : " + notice["exemple"]
+        texte += "\n\n" + notice["astuce"]
+        self.en_pause = True
+        try:
+            messagebox.showinfo(
+                "Guide — Petit Garçon Runner — Atelier",
+                texte,
+                parent=self.root,
+            )
+        finally:
+            self.en_pause = False
+            self.root.focus_set()
+
     def _mettre_a_jour(self):
-        if self.game_over:
+        if self.game_over or self.en_pause:
             return
         self.frame_count += 1
         if self.frame_count % 10 == 0:
@@ -179,6 +230,14 @@ class Game:
 
         c.create_text(10, 15, anchor="w", text=f"Score: {self.score}", font=("Arial", 18, "bold"), fill=BLACK)
         c.create_text(10, 45, anchor="w", text=f"Argent: {self.money}", font=("Arial", 18, "bold"), fill=BLACK)
+        c.create_text(
+            WIDTH - 12,
+            18,
+            anchor="e",
+            text="Atelier",
+            font=("Arial", 13, "bold"),
+            fill="#334155",
+        )
         if self.game_over:
             c.create_text(
                 WIDTH // 2,
@@ -203,7 +262,10 @@ def main() -> int:
         if not jeu.capture_ok:
             print("✖ GarconRunner — capture de la fenêtre impossible", file=sys.stderr)
             return 1
-        print("✓ GarconRunner — fenêtre, canevas, saut et redémarrage vérifiés")
+        if not jeu.guide_disponible:
+            print("✖ GarconRunner — guide intégré absent", file=sys.stderr)
+            return 1
+        print("✓ GarconRunner — fenêtre, canevas, guide, saut et redémarrage vérifiés")
         return 0
     if "--smoke" in sys.argv or "--verification-paquet" in sys.argv:
         print("GarconRunner — interface Tkinter prête")

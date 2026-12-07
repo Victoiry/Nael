@@ -113,8 +113,7 @@ def ajouter(taches, texte):
 def afficher(taches):
     """Affiche la liste numérotée des tâches."""
     if not taches:
-        print(cyan("🎉 Aucune tâche ! Profite ou ajoute-en une : "))
-        print(cyan("   python todo.py \"Ma prochaine tâche\""))
+        print(cyan("🎉 Aucune tâche ! Choisis l’action « ajouter » pour commencer."))
         return
 
     a_faire = [t for t in taches if not t["faite"]]
@@ -231,18 +230,20 @@ def main():
 
     if commande in ("liste", "l", "ls", "show"):
         afficher(taches)
+        return
     elif commande in ("aide", "help", "--help", "-h"):
         print(AIDE)
+        return
     elif commande == "finir" and len(args) > 1:
         try:
             taches = finir(taches, int(args[1]))
         except ValueError:
-            print(rouge("✖ Usage : python todo.py finir <numéro>"))
+            print(rouge("✖ Indique le numéro de la tâche à terminer."))
     elif commande in ("supprimer", "rm", "del") and len(args) > 1:
         try:
             taches = supprimer(taches, int(args[1]))
         except ValueError:
-            print(rouge("✖ Usage : python todo.py supprimer <numéro>"))
+            print(rouge("✖ Indique le numéro de la tâche à supprimer."))
     elif commande == "tout-fini":
         taches = tout_fini(taches)
     elif commande in ("ajouter", "add", "+") and len(args) > 1:

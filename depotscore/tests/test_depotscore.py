@@ -86,13 +86,13 @@ class TestCibles(unittest.TestCase):
 
     def test_depot(self):
         self.assertEqual(
-            ds.normaliser_cible("Victoiry/Nael"), ("depot", "Victoiry/Nael")
+            ds.normaliser_cible("Victoiry/Projet"), ("depot", "Victoiry/Projet")
         )
 
     def test_url_avec_git(self):
         self.assertEqual(
-            ds.normaliser_cible("https://github.com/Victoiry/Nael.git"),
-            ("depot", "Victoiry/Nael"),
+            ds.normaliser_cible("https://github.com/Victoiry/Projet.git"),
+            ("depot", "Victoiry/Projet"),
         )
 
     def test_url_externe_refusee(self):

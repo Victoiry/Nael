@@ -20,7 +20,7 @@ GUIDES = {
     "chrono": {
         "resume": "Chronomètre persistant avec temps intermédiaires. Son état est conservé même si tu fermes la fenêtre.",
         "etapes": [
-            "Choisis demarrer puis Exécuter pour lancer le chronomètre.",
+            "Laisse demarrer puis clique sur Exécuter pour lancer le chronomètre.",
             "Choisis tour pour enregistrer un temps intermédiaire, ou statut pour consulter le temps écoulé.",
             "Choisis arret pour afficher le bilan, ou reset pour tout effacer.",
         ],

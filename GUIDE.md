@@ -19,9 +19,9 @@ Les fichiers de version inclus dans chaque dossier du dépôt portent aussi le n
 | 🔎 **Compare** | Compare deux fichiers texte et montre les lignes ajoutées, supprimées et le taux de similarité. |
 | 📐 **Convertisseur** | Convertit les longueurs, masses, températures, durées, données numériques et vitesses. |
 | 📅 **Dates** | Calcule une différence entre deux dates, un âge, un compte à rebours ou une date future/passée. |
-| 💶 **Depenses** | Note les dépenses, consulte l’historique, calcule les totaux et supprime une ligne. |
+| 💶 **Dépenses** | Note les dépenses, consulte l’historique, calcule les totaux et supprime une ligne. |
 | 🩺 **DepotScore** | Audite un dépôt GitHub et affiche un score de qualité avec des conseils : documentation, licence, tests, CI et releases. |
-| 🎲 **Des** | Lance des dés, joue à pile ou face, tire un nombre ou choisis au hasard parmi plusieurs propositions. |
+| 🎲 **Dés** | Lance des dés, joue à pile ou face, tire un nombre ou choisis au hasard parmi plusieurs propositions. |
 | 🔍 **Doublons** | Retrouve les fichiers strictement identiques dans un dossier, sans jamais les supprimer. |
 | 🔗 **Encodeur** | Encode ou décode du Base64 ou des chaînes destinées à une URL. |
 | 🏃 **Petit Garçon Runner** | Petit jeu d’arcade : fais sauter le personnage par-dessus les arbres et ramasse les objets. |
@@ -62,7 +62,7 @@ Chronomètre persistant avec temps intermédiaires. Son état est conservé mêm
 
 **Dans la fenêtre :**
 
-1. Choisis demarrer puis Exécuter pour lancer le chronomètre.
+1. Laisse demarrer puis clique sur Exécuter pour lancer le chronomètre.
 2. Choisis tour pour enregistrer un temps intermédiaire, ou statut pour consulter le temps écoulé.
 3. Choisis arret pour afficher le bilan, ou reset pour tout effacer.
 
@@ -112,7 +112,7 @@ Calcule une différence entre deux dates, un âge, un compte à rebours ou une d
 
 **À retenir :** Les dates s’écrivent JJ/MM/AAAA. Un ajout peut utiliser +100j, +3m ou +2a selon le moteur.
 
-### 💶 Depenses
+### 💶 Dépenses
 
 Note les dépenses, consulte l’historique, calcule les totaux et supprime une ligne.
 
@@ -140,7 +140,7 @@ Audite un dépôt GitHub et affiche un score de qualité avec des conseils : doc
 
 **À retenir :** Le mode détails affiche le contrôle point par point.
 
-### 🎲 Des
+### 🎲 Dés
 
 Lance des dés, joue à pile ou face, tire un nombre ou choisis au hasard parmi plusieurs propositions.
 

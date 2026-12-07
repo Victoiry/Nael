@@ -213,7 +213,7 @@ python poids-dossiers.py ~/Téléchargements --profond 3 --top 15
 
 ### ⏱️ Chrono (`chrono/`)
 
-Un chronomètre qui survit à la fermeture du terminal (état sauvegardé).
+Un chronomètre qui survit à la fermeture de la fenêtre (état sauvegardé).
 
 ```bash
 python chrono.py demarrer   # ➜ départ
@@ -305,7 +305,7 @@ python morse.py "... --- ..."          # → SOS
 
 ## 📝 Mini To-Do (`minitodo/`)
 
-Un mini logiciel de liste de tâches dans le terminal.
+Une liste de tâches avec une vraie fenêtre graphique et une sauvegarde locale.
 
 ### Utilisation
 
@@ -319,8 +319,9 @@ python todo.py                     # ➜ mode interactif (menu)
 python todo.py aide                # ➜ l'aide
 ```
 
-Sur Windows, double-clique sur `todolist.exe` : une fenêtre de terminal s'ouvre,
-tape le texte d'une tâche puis Entrée pour l'ajouter (`quit` pour fermer).
+Les paquets `MiniToDo1.0.exe` et `MiniToDo1.0.pkg` ouvrent directement
+l’application graphique : choisis une action, saisis la tâche ou son numéro,
+puis clique sur **Exécuter**. Aucune fenêtre de terminal n’est nécessaire.
 
 ### Sauvegarde
 
@@ -350,11 +351,13 @@ Un jeu arcade simple et amusant où vous jouez un petit garçon qui court et sau
 
 ### 🔧 Installation & Lancement
 
-1. Téléchargez le fichier `garcon runner.exe` (dans ce dossier)
-2. Double-cliquez pour lancer le jeu
-3. Amusez-vous ! 🎮
+1. Téléchargez `GarconRunner1.0.exe` (Windows) ou `GarconRunner1.0.pkg`
+   (macOS Intel et Apple Silicon) depuis la release Atelier.
+2. Ouvrez le paquet : la fenêtre de jeu apparaît directement.
+3. Le bouton **Guide** rappelle les commandes. Amusez-vous ! 🎮
 
-Le code source du jeu est dans `garcon runner source.py` (nécessite [pygame](https://www.pygame.org/)).
+Le code source du jeu est dans `garcon runner source.py` et utilise uniquement
+Tkinter : **pygame n’est plus nécessaire**.
 
 ---
 

@@ -12,7 +12,7 @@ from tkinter import filedialog, ttk
 
 from interfaces.aide import guide
 from interfaces.icones import appliquer_tk, image_tk
-from interfaces.marque import NOM, SLOGAN, etiquette_version, titre
+from interfaces.marque import NOM, SLOGAN, etiquette_version, nom_affiche, titre
 from interfaces.noyau import executer, programme
 from interfaces.specs import DESCRIPTIONS, SPECS, construire
 from interfaces.theme import ACCENTS, BORDURE, CARTE, FOND, SECONDAIRE, TEXTE
@@ -26,6 +26,7 @@ class ApplicationGraphique:
     def __init__(self, projet: str):
         self.projet = projet
         self.meta = programme(projet)
+        self.nom_affiche = nom_affiche(projet, self.meta["nom"])
         self.spec = SPECS[projet]
         self.notice = guide(projet)
         self.accent = ACCENTS.get(projet, "#4f46e5")
@@ -36,7 +37,7 @@ class ApplicationGraphique:
         self.messages: queue.Queue = queue.Queue()
 
         self.racine = tk.Tk()
-        self.racine.title(titre(self.meta["nom"], self.meta["version_courte"]))
+        self.racine.title(titre(self.nom_affiche, self.meta["version_courte"]))
         self.racine.configure(background=FOND)
         appliquer_tk(self.racine, projet)
 
@@ -95,7 +96,7 @@ class ApplicationGraphique:
         textes.pack(side="left", fill="both", expand=True, pady=23)
         tk.Label(
             textes,
-            text=self.meta["nom"],
+            text=self.nom_affiche,
             background=self.accent,
             foreground="white",
             font=("TkDefaultFont", 23, "bold"),
@@ -423,7 +424,7 @@ class ApplicationGraphique:
             return
 
         fenetre = tk.Toplevel(self.racine)
-        fenetre.title(f"Guide — {self.meta['nom']} — {NOM}")
+        fenetre.title(f"Guide — {self.nom_affiche} — {NOM}")
         fenetre.configure(background=FOND)
         fenetre.geometry("620x650")
         fenetre.minsize(480, 480)
@@ -443,7 +444,7 @@ class ApplicationGraphique:
         textes.pack(side="left", fill="both", expand=True, pady=20)
         tk.Label(
             textes,
-            text=f"Comment utiliser {self.meta['nom']} ?",
+            text=f"Comment utiliser {self.nom_affiche} ?",
             background=self.accent,
             foreground="white",
             font=("TkDefaultFont", 17, "bold"),

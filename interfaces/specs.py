@@ -37,8 +37,8 @@ SPECS = {
         "champs": [_champ("expression", "Expression", defaut="2 + 3 * (4 - 1)")],
     },
     "chrono": {
-        "champs": [_champ("action", "Action", "choix", "statut",
-                          options=["statut", "demarrer", "tour", "arret", "reset"])],
+        "champs": [_champ("action", "Action", "choix", "demarrer",
+                          options=["demarrer", "tour", "statut", "arret", "reset"])],
     },
     "compare": {
         "champs": [
@@ -152,7 +152,7 @@ SPECS = {
     },
     "sauvegarde": {
         "champs": [
-            _champ("dossier", "Dossier à sauvegarder", "dossier", "~"),
+            _champ("dossier", "Dossier à sauvegarder", "dossier", "~/Documents"),
             _champ("destination", "Dossier de destination (optionnel)", "dossier", ""),
             _champ("liste", "Lister les sauvegardes", "case", False),
         ],

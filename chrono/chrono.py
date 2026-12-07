@@ -125,7 +125,7 @@ def main():
     # Les commandes suivantes exigent un chrono qui tourne
     ecoule = en_cours(etat)
     if ecoule is None:
-        print(rouge("✖ Le chrono ne tourne pas — lance « python chrono.py demarrer »."))
+        print(rouge("✖ Le chrono ne tourne pas — choisis d’abord l’action « demarrer »."))
         sys.exit(1)
 
     if commande == "tour":
