@@ -72,6 +72,7 @@ def _tester_speciales(captures: Path) -> int:
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
+    env["QT_DEBUG_PLUGINS"] = "1"
     commandes = [
         ("garcon-runner", [sys.executable, str(RACINE / "garcon-runner" / "garcon runner source.py"), "--smoke-gui"]),
         ("sillage", [sys.executable, str(RACINE / "sillage" / "gui.py"), "--smoke-gui"]),
