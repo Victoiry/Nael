@@ -26,7 +26,7 @@ def charger_catalogue() -> dict:
 
 
 def projet_par_defaut() -> str | None:
-    chemin = racine_ressources() / "nael_projet.json"
+    chemin = racine_ressources() / "projet.json"
     if not chemin.is_file():
         return None
     try:
@@ -50,7 +50,7 @@ def chemin_script(projet: str) -> Path:
 
 
 def verifier_interface(projet: str) -> str:
-    from nael_ui.specs import SPECS
+    from interfaces.specs import SPECS
 
     element = programme(projet)
     script = chemin_script(projet)
@@ -73,7 +73,7 @@ def decouper(texte: str) -> list[str]:
 
 
 def construire_arguments(projet: str, valeurs: dict) -> list[str]:
-    from nael_ui.specs import construire
+    from interfaces.specs import construire
 
     return construire(projet, valeurs)
 

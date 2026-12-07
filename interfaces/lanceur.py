@@ -1,4 +1,4 @@
-"""Interface graphique Tkinter commune aux programmes de Nael."""
+"""Interface graphique Tkinter commune aux applications."""
 
 from __future__ import annotations
 
@@ -8,13 +8,13 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk
 
-from nael_ui.noyau import executer, programme
-from nael_ui.specs import DESCRIPTIONS, SPECS
+from interfaces.noyau import executer, programme
+from interfaces.specs import DESCRIPTIONS, SPECS
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
-class ApplicationNael:
+class ApplicationGraphique:
     def __init__(self, projet: str):
         self.projet = projet
         self.meta = programme(projet)
@@ -188,4 +188,4 @@ class ApplicationNael:
 
 
 def lancer(projet: str) -> int:
-    return ApplicationNael(projet).demarrer()
+    return ApplicationGraphique(projet).demarrer()

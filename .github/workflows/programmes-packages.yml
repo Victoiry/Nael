@@ -23,7 +23,7 @@ permissions:
 env:
   PYTHONUTF8: "1"
   PYTHONIOENCODING: "utf-8"
-  NAEL_UNIVERSEL: "1"
+  APPS_UNIVERSEL: "1"
 
 jobs:
   matrice:
@@ -71,36 +71,36 @@ jobs:
           {
             if [ "$RUNNER_OS" = "macOS" ]; then
               # Python universal2 : le paquet fonctionne sur Mac Intel et Apple Silicon.
-              curl -fsSL "https://www.python.org/ftp/python/3.11.9/python-3.11.9-macos11.pkg" -o "$RUNNER_TEMP/python-nael.pkg"
-              sudo installer -pkg "$RUNNER_TEMP/python-nael.pkg" -target /
-              NAEL_PYTHON=/Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11
-              echo "NAEL_PYTHON=$NAEL_PYTHON" >> "$GITHUB_ENV"
-              "$NAEL_PYTHON" -m pip install --upgrade pip pyinstaller
-              "$NAEL_PYTHON" outils/paquets.py installer-dependances --projet "${{ matrix.projet }}"
+              curl -fsSL "https://www.python.org/ftp/python/3.11.9/python-3.11.9-macos11.pkg" -o "$RUNNER_TEMP/python-apps.pkg"
+              sudo installer -pkg "$RUNNER_TEMP/python-apps.pkg" -target /
+              APPS_PYTHON=/Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11
+              echo "APPS_PYTHON=$APPS_PYTHON" >> "$GITHUB_ENV"
+              "$APPS_PYTHON" -m pip install --upgrade pip pyinstaller
+              "$APPS_PYTHON" outils/paquets.py installer-dependances --projet "${{ matrix.projet }}"
             else
-              echo "NAEL_PYTHON=python" >> "$GITHUB_ENV"
+              echo "APPS_PYTHON=python" >> "$GITHUB_ENV"
               python -m pip install --upgrade pip pyinstaller
               python outils/paquets.py installer-dependances --projet "${{ matrix.projet }}"
             fi
-          } 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
+          } 2>&1 | tee "$RUNNER_TEMP/apps-etape.log"
 
       - name: Tester le programme source
         shell: bash
         run: |
           set -o pipefail
-          "$NAEL_PYTHON" outils/paquets.py tester-sources --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
+          "$APPS_PYTHON" outils/paquets.py tester-sources --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/apps-etape.log"
 
       - name: Construire le paquet
         shell: bash
         run: |
           set -o pipefail
-          "$NAEL_PYTHON" outils/paquets.py construire --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
+          "$APPS_PYTHON" outils/paquets.py construire --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/apps-etape.log"
 
       - name: Tester l'exécutable produit
         shell: bash
         run: |
           set -o pipefail
-          "$NAEL_PYTHON" outils/paquets.py tester-artefact --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
+          "$APPS_PYTHON" outils/paquets.py tester-artefact --projet "${{ matrix.projet }}" 2>&1 | tee "$RUNNER_TEMP/apps-etape.log"
 
       - name: Installer et tester le .pkg
         if: runner.os == 'macOS'
@@ -110,8 +110,8 @@ jobs:
           {
             PAQUET=$(find "${{ matrix.projet }}/dist" -maxdepth 1 -name '*.pkg' | head -1)
             sudo installer -pkg "$PAQUET" -target /
-            "$NAEL_PYTHON" outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
-          } 2>&1 | tee "$RUNNER_TEMP/nael-etape.log"
+            "$APPS_PYTHON" outils/paquets.py tester-installe --projet "${{ matrix.projet }}"
+          } 2>&1 | tee "$RUNNER_TEMP/apps-etape.log"
 
       - name: Diagnostic si échec
         if: failure()
@@ -120,7 +120,7 @@ jobs:
           python - <<'PYLOG'
           import os
           from pathlib import Path
-          log = Path(os.environ["RUNNER_TEMP"]) / "nael-etape.log"
+          log = Path(os.environ["RUNNER_TEMP"]) / "apps-etape.log"
           if log.exists():
               lignes = log.read_text(errors="replace").splitlines()
               cles = ("GarconRunner", "installer:", "===", "✖", "pkgutil")
@@ -164,12 +164,12 @@ jobs:
         run: |
           if ! gh release view programmes-v1.0 >/dev/null 2>&1; then
             gh release create programmes-v1.0 \
-              --title "📦 Programmes Nael 1.0" \
-              --notes "Applications graphiques des 23 programmes : .exe Windows et .pkg macOS universel (Intel et Apple Silicon). Chaque application est testée avant publication." \
+              --title "📦 Applications 1.0" \
+              --notes "23 applications graphiques : .exe Windows et .pkg macOS universel (Intel et Apple Silicon). Chaque application est testée avant publication." \
               --target "${{ github.sha }}"
           fi
           gh release edit programmes-v1.0 \
-            --notes "Applications graphiques des 23 programmes : .exe Windows et .pkg macOS universel (Intel et Apple Silicon). Chaque application est testée avant publication."
+            --notes "23 applications graphiques : .exe Windows et .pkg macOS universel (Intel et Apple Silicon). Chaque application est testée avant publication."
           find dist-files -type f \( -name '*.exe' -o -name '*.pkg' \) -print0 \
             | xargs -0 -r gh release upload programmes-v1.0 --clobber
           echo "=== Paquets publiés ==="

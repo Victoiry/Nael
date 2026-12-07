@@ -66,7 +66,7 @@ SPECS = {
     },
     "depotscore": {
         "champs": [
-            _champ("cible", "Dépôt ou compte GitHub", defaut="Victoiry/Nael"),
+            _champ("cible", "Dépôt ou compte GitHub", defaut="Victoiry"),
             _champ("format", "Format", "choix", "texte",
                    options=["texte", "json", "markdown"]),
             _champ("plateforme", "Plateforme", "choix", "auto",
@@ -267,5 +267,5 @@ def construire(projet: str, v: dict) -> list[str]:
 
 
 def decouper(texte: str) -> list[str]:
-    from nael_ui.noyau import decouper as _decouper
+    from interfaces.noyau import decouper as _decouper
     return _decouper(texte)
