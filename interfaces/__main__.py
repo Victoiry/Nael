@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Point d'entrée graphique : python -m nael_ui --projet calculette."""
+"""Point d'entrée graphique : python -m interfaces --projet calculette."""
 
 import argparse
 import sys
 
 
 def main() -> int:
-    parseur = argparse.ArgumentParser(description="Interface graphique Nael")
+    parseur = argparse.ArgumentParser(description="Interface graphique")
     parseur.add_argument("--projet", help="identifiant du programme")
     parseur.add_argument(
         "--smoke",
@@ -18,14 +18,14 @@ def main() -> int:
 
     projet = args.projet
     if not projet:
-        from nael_ui.noyau import projet_par_defaut
+        from interfaces.noyau import projet_par_defaut
         projet = projet_par_defaut()
     if not projet:
         print("✖ Aucun projet précisé", file=sys.stderr)
         return 2
 
     if args.smoke:
-        from nael_ui.noyau import verifier_interface
+        from interfaces.noyau import verifier_interface
         try:
             message = verifier_interface(projet)
         except Exception as erreur:  # noqa: BLE001
@@ -34,7 +34,7 @@ def main() -> int:
         print(message)
         return 0
 
-    from nael_ui.lanceur import lancer
+    from interfaces.lanceur import lancer
     return lancer(projet)
 
 

@@ -1,6 +1,6 @@
 {
   "catalogue": "1.0",
-  "description": "Catalogue des programmes du dépôt Nael. Les paquets sont nommés <Nom><VersionCourte>.exe ou .pkg.",
+  "description": "Catalogue des applications. Les paquets sont nommés <Nom><VersionCourte>.exe ou .pkg.",
   "programmes": [
     {
       "id": "calculette",
@@ -18,7 +18,7 @@
           "11"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "chrono",
@@ -36,7 +36,7 @@
           "AIDE"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "compare",
@@ -61,7 +61,7 @@
         ],
         "code": 1
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "convertisseur",
@@ -82,7 +82,7 @@
           "3"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "dates",
@@ -97,7 +97,7 @@
           "maintenant"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "depenses",
@@ -113,7 +113,7 @@
         ],
         "dossier_temporaire": true
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "depotscore",
@@ -132,7 +132,7 @@
           "1.0.0"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "des",
@@ -147,7 +147,7 @@
           "2d6+3"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "doublons",
@@ -164,7 +164,7 @@
         ],
         "dossier_temporaire": true
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "encodeur",
@@ -184,7 +184,7 @@
           "Ym9uam91cg=="
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "garcon-runner",
@@ -214,7 +214,7 @@
           "SHA-256"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "minitodo",
@@ -232,7 +232,7 @@
           "AIDE"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "morse",
@@ -250,7 +250,7 @@
           "... --- ..."
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "mots",
@@ -268,7 +268,7 @@
           "3"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "mots-de-passe",
@@ -287,7 +287,7 @@
           "--sans-symboles"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "poids-dossiers",
@@ -305,7 +305,7 @@
         ],
         "dossier_temporaire": true
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "pomodoro",
@@ -329,7 +329,7 @@
           "Bilan"
         ]
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "renomme",
@@ -351,7 +351,7 @@
           "b.txt": "b"
         }
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "sauvegarde",
@@ -367,7 +367,7 @@
         ],
         "dossier_temporaire": true
       },
-      "interface": "nael"
+      "interface": "graphique"
     },
     {
       "id": "shortaction",
@@ -440,7 +440,7 @@
         ],
         "dossier_temporaire": true
       },
-      "interface": "nael"
+      "interface": "graphique"
     }
   ]
 }

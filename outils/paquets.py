@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Catalogue, tests et construction des paquets des programmes de Nael.
+"""Catalogue, tests et construction des paquets des applications.
 
 Commandes :
     python outils/paquets.py lister
@@ -113,7 +113,7 @@ def _preparer_dossier_test(programme: dict, dossier: Path) -> None:
 
 def _tester_commande(programme: dict, commande: list[str], *, timeout: int = 30) -> None:
     test = programme.get("test", {})
-    with tempfile.TemporaryDirectory(prefix=f"nael-{programme['id']}-") as temporaire:
+    with tempfile.TemporaryDirectory(prefix=f"apps-{programme['id']}-") as temporaire:
         dossier = Path(temporaire)
         _preparer_dossier_test(programme, dossier)
         cwd = dossier if test.get("dossier_temporaire") or test.get("fichiers") else RACINE
@@ -153,8 +153,8 @@ def _est_application_graphique(programme: dict) -> bool:
 
 def _commande_interface_source(programme: dict) -> list[str] | None:
     interface = programme.get("interface")
-    if interface == "nael":
-        return [sys.executable, "-m", "nael_ui", "--projet", programme["id"], "--smoke"]
+    if interface == "graphique":
+        return [sys.executable, "-m", "interfaces", "--projet", programme["id"], "--smoke"]
     if interface == "sillage":
         return [sys.executable, str(RACINE / "sillage" / "gui.py"), "--smoke"]
     if programme["id"] == "shortaction":
@@ -230,7 +230,7 @@ def tester_artefact(programme: dict) -> None:
             raise AssertionError(resultat.stdout + resultat.stderr)
         if application and not application.is_dir():
             raise AssertionError(f"application absente : {application}")
-        if os.environ.get("NAEL_UNIVERSEL") == "1":
+        if os.environ.get("APPS_UNIVERSEL") == "1":
             lipo = _executer(["lipo", "-info", str(executable)], timeout=30)
             info = lipo.stdout + lipo.stderr
             if lipo.returncode or "x86_64" not in info or "arm64" not in info:
@@ -248,8 +248,8 @@ def _commande_pyinstaller(programme: dict) -> list[str]:
     base = nom_paquet(programme)
     dossier = RACINE / programme["dossier"]
     interface = programme.get("interface")
-    if interface == "nael":
-        entree = RACINE / "nael_ui" / "__main__.py"
+    if interface == "graphique":
+        entree = RACINE / "interfaces" / "__main__.py"
     elif interface == "sillage":
         entree = RACINE / "sillage" / "gui.py"
     else:
@@ -265,7 +265,7 @@ def _commande_pyinstaller(programme: dict) -> list[str]:
         "--runtime-hook", str(RACINE / "outils" / "runtime_utf8.py"),
     ]
     commande.append("--windowed" if _est_application_graphique(programme) else "--console")
-    if sys.platform == "darwin" and os.environ.get("NAEL_UNIVERSEL") == "1":
+    if sys.platform == "darwin" and os.environ.get("APPS_UNIVERSEL") == "1":
         commande += ["--target-arch", "universal2"]
     for chemin in programme.get("chemins", []):
         commande += ["--paths", str(RACINE / chemin)]
@@ -273,9 +273,9 @@ def _commande_pyinstaller(programme: dict) -> list[str]:
         source = str(RACINE / donnee["source"])
         commande += ["--add-data", f"{source}{os.pathsep}{donnee['destination']}"]
 
-    if interface == "nael":
+    if interface == "graphique":
         # Le lanceur graphique embarque le moteur, le catalogue et son identité.
-        config = dossier / "build" / "nael_projet.json"
+        config = dossier / "build" / "projet.json"
         config.parent.mkdir(parents=True, exist_ok=True)
         config.write_text(
             json.dumps({"projet": programme["id"]}, ensure_ascii=False),
@@ -298,7 +298,7 @@ def _construire_pkg_macos(programme: dict) -> None:
     dossier = RACINE / programme["dossier"]
     dist = dossier / "dist"
     paquet = dist / f"{base}.pkg"
-    identifiant = f"fr.victoiry.nael.{programme['id']}"
+    identifiant = f"fr.victoiry.apps.{programme['id']}"
     if paquet.exists():
         paquet.unlink()
 

@@ -27,7 +27,7 @@ def _chemin_sauvegarde() -> Path:
             base = Path(os.environ.get("APPDATA", str(Path.home())))
         else:
             base = Path.home() / "Library" / "Application Support"
-        dossier = base / "Nael" / "Chrono"
+        dossier = base / "Chrono"
     else:
         dossier = Path(__file__).resolve().parent
     dossier.mkdir(parents=True, exist_ok=True)
