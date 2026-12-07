@@ -35,7 +35,19 @@ jobs:
           QT_QPA_PLATFORM: xcb
         run: |
           xvfb-run -a -s "-screen 0 1400x1050x24" \
-            python3 outils/verifier_interfaces.py --captures captures
+            python3 outils/verifier_interfaces.py --captures captures \
+            > /tmp/interfaces.log 2>&1
+          statut=$?
+          cat /tmp/interfaces.log
+          if [ "$statut" -ne 0 ]; then
+            python3 - <<'PYLOG'
+          from pathlib import Path
+          texte = Path("/tmp/interfaces.log").read_text(errors="replace")[-7000:]
+          texte = texte.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error::{texte}")
+          PYLOG
+          fi
+          exit "$statut"
 
       - name: Publier les captures
         if: always()
