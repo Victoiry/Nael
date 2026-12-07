@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   verification:
@@ -48,6 +49,14 @@ jobs:
           PYLOG
           fi
           exit "$statut"
+
+      - name: Publier le diagnostic d’échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "Run ${{ github.run_id }} — ouverture des interfaces"; echo; tail -c 12000 /tmp/interfaces.log; } > /tmp/diagnostic.md
+          gh issue create --title "CI interfaces — diagnostic ${{ github.run_id }}" --body-file /tmp/diagnostic.md
 
       - name: Publier les captures
         if: always()
