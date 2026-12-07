@@ -44,8 +44,8 @@ les champs de mot de passe** (entrée sécurisée macOS respectée).
 ### macOS (recommandé)
 
 ```bash
-git clone https://github.com/Victoiry/Nael.git
-cd Nael/shortaction
+git clone https://github.com/Victoiry/Projet.git
+cd Projet/shortaction
 pip install -r requirements.txt -r requirements-macos.txt
 python main.py
 ```
@@ -113,7 +113,7 @@ depuis **Paramètres → Données**.
 ## 🤝 Contribuer
 
 Les Pull Requests sont les bienvenues : lire [CONTRIBUTING.md](CONTRIBUTING.md).
-Les bugs se signalent via les [Issues GitHub](https://github.com/Victoiry/Nael/issues).
+Les bugs se signalent via les [Issues GitHub](https://github.com/Victoiry/Projet/issues).
 
 ## 📄 Licence
 
@@ -156,8 +156,8 @@ your keys in password fields** (macOS secure input is respected).
 ## Install
 
 ```bash
-git clone https://github.com/Victoiry/Nael.git
-cd Nael/shortaction
+git clone https://github.com/Victoiry/Projet.git
+cd Projet/shortaction
 pip install -r requirements.txt          # + -r requirements-macos.txt on macOS
 python main.py
 ```

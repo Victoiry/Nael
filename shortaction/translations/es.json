@@ -63,7 +63,7 @@
   "capture.manuel_exemple": "o escríbelo manualmente: cmd+shift+f8",
   "capture.manuel_inconnu": "Tecla desconocida: {touches}. Revisa la ortografía (p. ej. cmd, f8, enter, up…).",
   "capture.signaler": "🚩 ¿Esta tecla no funciona?",
-  "capture.signaler_texte": "Algunas teclas están reservadas por el sistema (p. ej. ⌘ Espacio para Spotlight) o gestionadas por el hardware (retroiluminación, volumen en algunos teclados).\n\nPrueba otra tecla, o repórtalo en el proyecto de GitHub para que añadamos soporte:\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+  "capture.signaler_texte": "Algunas teclas están reservadas por el sistema (p. ej. ⌘ Espacio para Spotlight) o gestionadas por el hardware (retroiluminación, volumen en algunos teclados).\n\nPrueba otra tecla, o repórtalo en el proyecto de GitHub para que añadamos soporte:\nGitHub → ShortAction → Issues.",
   "capture.signaler_titre": "Tecla no detectada",
   "capture.vide": "Sin teclas…",
   "creer.aide_texte": "El asistente te guía en 5 pasos: número de teclas, condiciones de uso, elección de teclas, nombre y acción, y guardado. Tus atajos se conservan incluso tras reiniciar.",

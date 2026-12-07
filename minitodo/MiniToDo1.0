@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : minitodo
 Point d'entree : minitodo/todo.py
 Interface : graphique
+Collection : Atelier
 Paquets : MiniToDo1.0.exe (Windows), MiniToDo1.0.pkg (macOS universel Intel/Apple Silicon)

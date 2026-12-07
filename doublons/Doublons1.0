@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : doublons
 Point d'entree : doublons/doublons.py
 Interface : graphique
+Collection : Atelier
 Paquets : Doublons1.0.exe (Windows), Doublons1.0.pkg (macOS universel Intel/Apple Silicon)

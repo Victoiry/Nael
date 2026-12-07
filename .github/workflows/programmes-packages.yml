@@ -3,7 +3,7 @@ name: 📦 Paquets des programmes
 # Produit et teste un .exe Windows et un .pkg macOS pour chaque programme.
 # Lancement manuel : Actions → « Paquets des programmes » → Run workflow.
 # Cocher « Publier la release » pour ajouter les 46 paquets à la release
-# `programmes-v1.0`.
+# `programmes-v1.0`, présentée sous le nom Atelier.
 
 on:
   workflow_dispatch:
@@ -45,6 +45,20 @@ jobs:
             MATRICE=$(python3 -c 'import json,sys; print(json.dumps({"projet": [sys.argv[1]]}))' "${{ inputs.projet }}")
           fi
           echo "matrice=$MATRICE" >> "$GITHUB_OUTPUT"
+      - name: Vérifier les notices et les icônes des 23 applications
+        run: |
+          python3 outils/generer_guide.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          programmes = json.loads(Path("programmes.json").read_text(encoding="utf-8"))["programmes"]
+          assert len(programmes) == 23
+          for programme in programmes:
+              for extension in ("png", "ico", "icns"):
+                  icone = Path("icones") / f"{programme['id']}.{extension}"
+                  assert icone.is_file() and icone.stat().st_size > 0, icone
+          print("✓ 23 notices et 69 icônes présentes")
+          PY
 
   paquets:
     name: ${{ matrix.projet }} · ${{ matrix.os }}
@@ -141,7 +155,7 @@ jobs:
           retention-days: 14
 
   release:
-    name: 🚀 Release programmes-v1.0
+    name: 🚀 Release Atelier 1.0
     needs: paquets
     if: ${{ inputs.publier }}
     runs-on: ubuntu-latest
@@ -162,15 +176,32 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
+          cat > notes-release.md <<'NOTES'
+          # 🧰 Atelier 1.0
+
+          23 applications graphiques, chacune avec sa propre fenêtre, son icône
+          et un guide intégré. Aucun terminal n’est nécessaire.
+
+          - **Windows** : 23 fichiers `.exe` prêts à ouvrir.
+          - **macOS Intel et Apple Silicon** : 23 paquets `.pkg` universels,
+            installant chaque application dans **Applications**.
+          - **Calculette** : clavier graphique directement visible et fonctionnel.
+          - Chaque paquet est ouvert et contrôlé automatiquement avant publication.
+
+          Le guide complet est joint à cette release (`GUIDE.md`) et disponible
+          dans le dépôt. Les noms suivent le format `<Application>1.0`.
+          NOTES
           if ! gh release view programmes-v1.0 >/dev/null 2>&1; then
             gh release create programmes-v1.0 \
-              --title "📦 Applications 1.0" \
-              --notes "23 applications graphiques : .exe Windows et .pkg macOS universel (Intel et Apple Silicon). Chaque application est testée avant publication." \
+              --title "🧰 Atelier — 23 applications 1.0" \
+              --notes-file notes-release.md \
               --target "${{ github.sha }}"
           fi
           gh release edit programmes-v1.0 \
-            --notes "23 applications graphiques : .exe Windows et .pkg macOS universel (Intel et Apple Silicon). Chaque application est testée avant publication."
+            --title "🧰 Atelier — 23 applications 1.0" \
+            --notes-file notes-release.md
           find dist-files -type f \( -name '*.exe' -o -name '*.pkg' \) -print0 \
             | xargs -0 -r gh release upload programmes-v1.0 --clobber
+          gh release upload programmes-v1.0 GUIDE.md --clobber
           echo "=== Paquets publiés ==="
           find dist-files -type f | sort

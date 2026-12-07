@@ -48,7 +48,7 @@ def _carte(titre: str, parent=None) -> tuple:
 class FenetrePrincipale(QMainWindow):
     """Fenêtre unique de ShortAction (tableau de bord + navigation)."""
 
-    def __init__(self, application_qt):
+    def __init__(self, application_qt, demarrer_capture=True):
         super().__init__()
         self.qapp = application_qt
 
@@ -67,13 +67,14 @@ class FenetrePrincipale(QMainWindow):
         self.moteur = MoteurRaccourcis(self.magasin, self.stats, self.parametres)
         self.journal = deque(maxlen=200)
 
-        self.setWindowTitle(f"ShortAction {__version__}")
+        self.setWindowTitle(f"ShortAction 1.0 — Atelier")
         self.resize(1060, 700)
         self.setMinimumSize(860, 580)
 
         self._construire()
         self._cabler_moteur()
-        self._demarrer_capture_init()
+        if demarrer_capture:
+            self._demarrer_capture_init()
 
         # pompage du run loop macOS + surveillance de l'entrée sécurisée
         self._minuteur_macos = QTimer(self)
@@ -104,7 +105,7 @@ class FenetrePrincipale(QMainWindow):
         titre = QLabel("⌨️ ShortAction", barre)
         titre.setStyleSheet("font-size:17px; font-weight:700; padding:4px 6px;")
         barre_disposition.addWidget(titre)
-        sous_titre = QLabel(f"v{__version__} · open source", barre)
+        sous_titre = QLabel(f"v{__version__} · Atelier", barre)
         sous_titre.setObjectName("PetitTexte")
         sous_titre.setStyleSheet("padding:0 6px 10px 6px;")
         barre_disposition.addWidget(sous_titre)

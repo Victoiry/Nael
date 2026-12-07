@@ -1,0 +1,45 @@
+name: 🖼️ Interfaces graphiques
+
+# Ouvre réellement les 23 fenêtres sous Xvfb, vérifie leurs commandes et
+# enregistre une capture de chacune. Aucun test ne se contente de compiler.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    name: 23 fenêtres ouvertes et contrôlées
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Tk, Xvfb et les outils de capture
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-tk xvfb imagemagick \
+            libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-render-util0
+
+      - name: Installer Pillow et PySide6
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow PySide6
+
+      - name: Ouvrir, contrôler et capturer les 23 interfaces
+        env:
+          QT_QPA_PLATFORM: xcb
+        run: |
+          xvfb-run -a -s "-screen 0 1400x1050x24" \
+            python3 outils/verifier_interfaces.py --captures captures
+
+      - name: Publier les captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-interfaces-atelier
+          path: captures/
+          if-no-files-found: warn
+          retention-days: 14

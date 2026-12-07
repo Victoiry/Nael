@@ -63,7 +63,7 @@
   "capture.manuel_exemple": "oppure digita manualmente: cmd+shift+f8",
   "capture.manuel_inconnu": "Tasto sconosciuto: {touches}. Controlla l'ortografia (es. cmd, f8, enter, up…).",
   "capture.signaler": "🚩 Questo tasto non funziona?",
-  "capture.signaler_texte": "Alcuni tasti sono riservati dal sistema (es. ⌘ Spazio per Spotlight) o gestiti dall'hardware (retroilluminazione, volume su alcune tastiere).\n\nProva un altro tasto, o segnala il problema sul progetto GitHub così aggiungiamo il supporto:\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+  "capture.signaler_texte": "Alcuni tasti sono riservati dal sistema (es. ⌘ Spazio per Spotlight) o gestiti dall'hardware (retroilluminazione, volume su alcune tastiere).\n\nProva un altro tasto, o segnala il problema sul progetto GitHub così aggiungiamo il supporto:\nGitHub → ShortAction → Issues.",
   "capture.signaler_titre": "Tasto non rilevato",
   "capture.vide": "Nessun tasto…",
   "creer.aide_texte": "L'assistente ti guida in 5 passaggi: numero di tasti, condizioni di utilizzo, scelta dei tasti, nome e azione, poi il salvataggio. Le tue scorciatoie restano salvate anche dopo il riavvio.",

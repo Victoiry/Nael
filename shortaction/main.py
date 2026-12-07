@@ -25,6 +25,10 @@ def main() -> int:
               f"{len(fichiers)} traductions OK")
         return 0
 
+    if "--smoke-gui" in sys.argv:
+        from shortaction.app import verifier_interface
+        return verifier_interface()
+
     if "--debug" in sys.argv:
         import logging
         logging.basicConfig(level=logging.DEBUG)

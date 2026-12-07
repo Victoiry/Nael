@@ -111,7 +111,7 @@ ZH = {
     "capture.effacer": "全部清除",
     "capture.signaler": "🚩 这个按键无法使用？",
     "capture.signaler_titre": "按键未被检测到",
-    "capture.signaler_texte": "某些按键被系统保留（例如 ⌘ 空格用于 Spotlight），或在硬件层处理（背光、部分键盘的音量）。\n\n请尝试其他按键，或到 GitHub 项目反馈，以便我们添加支持：\ngithub.com/Victoiry/Nael → ShortAction → Issues。",
+    "capture.signaler_texte": "某些按键被系统保留（例如 ⌘ 空格用于 Spotlight），或在硬件层处理（背光、部分键盘的音量）。\n\n请尝试其他按键，或到 GitHub 项目反馈，以便我们添加支持：\nGitHub → ShortAction → Issues。",
     # test
     "test.demarrer": "▶  开始捕获",
     "test.arreter": "⏹  停止捕获",

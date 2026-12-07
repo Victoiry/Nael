@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : dates
 Point d'entree : dates/dates.py
 Interface : graphique
+Collection : Atelier
 Paquets : Dates1.0.exe (Windows), Dates1.0.pkg (macOS universel Intel/Apple Silicon)

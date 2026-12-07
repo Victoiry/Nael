@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : compare
 Point d'entree : compare/compare.py
 Interface : graphique
+Collection : Atelier
 Paquets : Compare1.0.exe (Windows), Compare1.0.pkg (macOS universel Intel/Apple Silicon)

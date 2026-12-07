@@ -111,7 +111,7 @@ DE = {
     "capture.effacer": "Alles löschen",
     "capture.signaler": "🚩 Diese Taste funktioniert nicht?",
     "capture.signaler_titre": "Taste nicht erkannt",
-    "capture.signaler_texte": "Einige Tasten sind vom System reserviert (z. B. ⌘ Leertaste für Spotlight) oder werden auf Hardware-Ebene behandelt (Hintergrundbeleuchtung, Lautstärke bei manchen Tastaturen).\n\nVersuche eine andere Taste oder melde den Fehler im GitHub-Projekt, damit wir Unterstützung hinzufügen:\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+    "capture.signaler_texte": "Einige Tasten sind vom System reserviert (z. B. ⌘ Leertaste für Spotlight) oder werden auf Hardware-Ebene behandelt (Hintergrundbeleuchtung, Lautstärke bei manchen Tastaturen).\n\nVersuche eine andere Taste oder melde den Fehler im GitHub-Projekt, damit wir Unterstützung hinzufügen:\nGitHub → ShortAction → Issues.",
     # test
     "test.demarrer": "▶  Erfassung starten",
     "test.arreter": "⏹  Erfassung stoppen",

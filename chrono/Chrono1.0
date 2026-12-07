@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : chrono
 Point d'entree : chrono/chrono.py
 Interface : graphique
+Collection : Atelier
 Paquets : Chrono1.0.exe (Windows), Chrono1.0.pkg (macOS universel Intel/Apple Silicon)

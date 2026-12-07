@@ -63,7 +63,7 @@
   "capture.manuel_exemple": "or type manually: cmd+shift+f8",
   "capture.manuel_inconnu": "Unknown key: {touches}. Check the spelling (e.g. cmd, f8, enter, up…).",
   "capture.signaler": "🚩 This key doesn't work?",
-  "capture.signaler_texte": "Some keys are reserved by the system (e.g. ⌘ Space for Spotlight) or handled at hardware level (backlight, volume on some keyboards).\n\nTry another key, or report it on the GitHub project so we can add support:\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+  "capture.signaler_texte": "Some keys are reserved by the system (e.g. ⌘ Space for Spotlight) or handled at hardware level (backlight, volume on some keyboards).\n\nTry another key, or report it on the GitHub project so we can add support:\nGitHub → ShortAction → Issues.",
   "capture.signaler_titre": "Key not detected",
   "capture.vide": "No keys yet…",
   "creer.aide_texte": "The assistant guides you through 5 steps: number of keys, usage conditions, key selection, name and action, then saving. Your shortcuts persist across restarts.",

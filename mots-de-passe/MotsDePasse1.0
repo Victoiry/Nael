@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : mots-de-passe
 Point d'entree : mots-de-passe/motdepasse.py
 Interface : graphique
+Collection : Atelier
 Paquets : MotsDePasse1.0.exe (Windows), MotsDePasse1.0.pkg (macOS universel Intel/Apple Silicon)

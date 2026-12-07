@@ -111,7 +111,7 @@ IT = {
     "capture.effacer": "Cancella tutto",
     "capture.signaler": "🚩 Questo tasto non funziona?",
     "capture.signaler_titre": "Tasto non rilevato",
-    "capture.signaler_texte": "Alcuni tasti sono riservati dal sistema (es. ⌘ Spazio per Spotlight) o gestiti dall'hardware (retroilluminazione, volume su alcune tastiere).\n\nProva un altro tasto, o segnala il problema sul progetto GitHub così aggiungiamo il supporto:\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+    "capture.signaler_texte": "Alcuni tasti sono riservati dal sistema (es. ⌘ Spazio per Spotlight) o gestiti dall'hardware (retroilluminazione, volume su alcune tastiere).\n\nProva un altro tasto, o segnala il problema sul progetto GitHub così aggiungiamo il supporto:\nGitHub → ShortAction → Issues.",
     # test
     "test.demarrer": "▶  Avvia la cattura",
     "test.arreter": "⏹  Arresta la cattura",

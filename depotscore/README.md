@@ -19,8 +19,8 @@ Aucune dépendance : Python 3 seul, hors ligne pour la notation.
 python depotscore.py Victoiry
 
 # un seul dépôt, sous plusieurs formes
-python depotscore.py Victoiry/Nael
-python depotscore.py https://github.com/Victoiry/Nael
+python depotscore.py Victoiry/Projet
+python depotscore.py https://github.com/Victoiry/Projet
 
 # tous vos dépôts (publics et privés) via votre session GitHub
 python depotscore.py --moi
@@ -35,10 +35,10 @@ python depotscore.py --moi --format markdown -o rapport.md
 python depotscore.py --moi --format json -o rapport.json
 
 # choisir le lien de téléchargement pour une plateforme
-python depotscore.py Victoiry/Nael --plateforme windows
-python depotscore.py Victoiry/Nael --plateforme macos
-python depotscore.py Victoiry/Nael --plateforme linux
-python depotscore.py Victoiry/Nael --plateforme source
+python depotscore.py Victoiry/Projet --plateforme windows
+python depotscore.py Victoiry/Projet --plateforme macos
+python depotscore.py Victoiry/Projet --plateforme linux
+python depotscore.py Victoiry/Projet --plateforme source
 
 # filtrer
 python depotscore.py Victoiry --sans-forks --sans-archives --limite 20

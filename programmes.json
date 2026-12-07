@@ -1,6 +1,6 @@
 {
   "catalogue": "1.0",
-  "description": "Catalogue des applications. Les paquets sont nommés <Nom><VersionCourte>.exe ou .pkg.",
+  "description": "Catalogue de l’Atelier. Les paquets sont nommés <Nom><VersionCourte>.exe ou .pkg.",
   "programmes": [
     {
       "id": "calculette",

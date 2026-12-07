@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : depotscore
 Point d'entree : depotscore/depotscore.py
 Interface : graphique
+Collection : Atelier
 Paquets : DepotScore1.0.exe (Windows), DepotScore1.0.pkg (macOS universel Intel/Apple Silicon)

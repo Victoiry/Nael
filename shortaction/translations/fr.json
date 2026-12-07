@@ -63,7 +63,7 @@
   "capture.manuel_exemple": "ou saisissez manuellement : cmd+shift+f8",
   "capture.manuel_inconnu": "Touche inconnue : {touches}. Vérifiez l'orthographe (ex. cmd, f8, enter, up…).",
   "capture.signaler": "🚩 Cette touche ne fonctionne pas ?",
-  "capture.signaler_texte": "Certaines touches sont réservées par le système (ex. ⌘ Espace pour Spotlight) ou gérées au matériel (rétroéclairage, volume sur certains claviers).\n\nEssayez une autre touche, ou signalez-le au projet GitHub pour que nous ajoutions le support :\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+  "capture.signaler_texte": "Certaines touches sont réservées par le système (ex. ⌘ Espace pour Spotlight) ou gérées au matériel (rétroéclairage, volume sur certains claviers).\n\nEssayez une autre touche, ou signalez-le au projet GitHub pour que nous ajoutions le support :\nGitHub → ShortAction → Issues.",
   "capture.signaler_titre": "Touche non détectée",
   "capture.vide": "Aucune touche…",
   "creer.aide_texte": "L'assistant vous guide en 5 étapes : nombre de touches, conditions d'utilisation, choix des touches, nom et action, puis enregistrement. Vos combinaisons sont conservées, même après un redémarrage.",

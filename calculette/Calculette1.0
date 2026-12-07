@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : calculette
 Point d'entree : calculette/calculette.py
 Interface : graphique
+Collection : Atelier
 Paquets : Calculette1.0.exe (Windows), Calculette1.0.pkg (macOS universel Intel/Apple Silicon)

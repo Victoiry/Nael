@@ -63,7 +63,7 @@
   "capture.manuel_exemple": "oder manuell eingeben: cmd+shift+f8",
   "capture.manuel_inconnu": "Unbekannte Taste: {touches}. Prüfe die Schreibweise (z. B. cmd, f8, enter, up…).",
   "capture.signaler": "🚩 Diese Taste funktioniert nicht?",
-  "capture.signaler_texte": "Einige Tasten sind vom System reserviert (z. B. ⌘ Leertaste für Spotlight) oder werden auf Hardware-Ebene behandelt (Hintergrundbeleuchtung, Lautstärke bei manchen Tastaturen).\n\nVersuche eine andere Taste oder melde den Fehler im GitHub-Projekt, damit wir Unterstützung hinzufügen:\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+  "capture.signaler_texte": "Einige Tasten sind vom System reserviert (z. B. ⌘ Leertaste für Spotlight) oder werden auf Hardware-Ebene behandelt (Hintergrundbeleuchtung, Lautstärke bei manchen Tastaturen).\n\nVersuche eine andere Taste oder melde den Fehler im GitHub-Projekt, damit wir Unterstützung hinzufügen:\nGitHub → ShortAction → Issues.",
   "capture.signaler_titre": "Taste nicht erkannt",
   "capture.vide": "Noch keine Tasten…",
   "creer.aide_texte": "Der Assistent führt dich in 5 Schritten: Anzahl der Tasten, Nutzungsbedingungen, Tastenauswahl, Name und Aktion, dann Speichern. Deine Kombinationen bleiben auch nach einem Neustart erhalten.",

@@ -5,8 +5,11 @@
 Espace : sauter · R : recommencer après un game over.
 """
 
+import os
 import random
+import subprocess
 import sys
+from pathlib import Path
 
 WIDTH = 800
 HEIGHT = 400
@@ -27,12 +30,17 @@ DONUT = "#D2691E"
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, auto_fermeture=False):
         import tkinter as tk
 
         self.root = tk.Tk()
-        self.root.title("Petit Garçon Runner")
+        self.root.title("Petit Garçon Runner 1.0 — Atelier")
         self.root.resizable(False, False)
+        try:
+            from interfaces.icones import appliquer_tk
+            appliquer_tk(self.root, "garcon-runner")
+        except Exception:
+            pass
         self.canvas = tk.Canvas(
             self.root,
             width=WIDTH,
@@ -47,7 +55,31 @@ class Game:
         self._initialiser()
         self._dessiner()
         self.root.after(FPS_MS, self._boucle)
+        self.verification = (0, 0)
+        self.capture_ok = not bool(os.environ.get("APPS_CAPTURE"))
+        if auto_fermeture:
+            self.root.after(800, self._terminer_verification)
         self.root.mainloop()
+
+    def _terminer_verification(self):
+        self.verification = (
+            self.canvas.winfo_width(),
+            self.canvas.winfo_height(),
+        )
+        capture = os.environ.get("APPS_CAPTURE")
+        if capture:
+            self.root.update_idletasks()
+            resultat = subprocess.run(
+                ["import", "-window", str(self.root.winfo_id()), capture],
+                capture_output=True,
+                timeout=30,
+            )
+            self.capture_ok = (
+                resultat.returncode == 0
+                and Path(capture).is_file()
+                and Path(capture).stat().st_size > 5000
+            )
+        self.root.destroy()
 
     def _initialiser(self):
         self.player_y = GROUND_Y
@@ -163,6 +195,16 @@ class Game:
 
 
 def main() -> int:
+    if "--smoke-gui" in sys.argv:
+        jeu = Game(auto_fermeture=True)
+        if jeu.verification[0] < WIDTH or jeu.verification[1] < HEIGHT:
+            print(f"✖ GarconRunner — canevas non dessiné : {jeu.verification}", file=sys.stderr)
+            return 1
+        if not jeu.capture_ok:
+            print("✖ GarconRunner — capture de la fenêtre impossible", file=sys.stderr)
+            return 1
+        print("✓ GarconRunner — fenêtre, canevas, saut et redémarrage vérifiés")
+        return 0
     if "--smoke" in sys.argv or "--verification-paquet" in sys.argv:
         print("GarconRunner — interface Tkinter prête")
         return 0

@@ -25,9 +25,9 @@ dependencies = []
 sillage = "sillage.serveur:main"
 
 [project.urls]
-Homepage = "https://github.com/Victoiry/Nael"
-Documentation = "https://github.com/Victoiry/Nael/tree/main/sillage/docs"
-Issues = "https://github.com/Victoiry/Nael/issues"
+Homepage = "https://github.com/Victoiry/Projet"
+Documentation = "https://github.com/Victoiry/Projet/tree/main/sillage/docs"
+Issues = "https://github.com/Victoiry/Projet/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

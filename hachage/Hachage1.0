@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : hachage
 Point d'entree : hachage/hachage.py
 Interface : graphique
+Collection : Atelier
 Paquets : Hachage1.0.exe (Windows), Hachage1.0.pkg (macOS universel Intel/Apple Silicon)

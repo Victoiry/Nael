@@ -1,12 +1,13 @@
-# 🎮 Mes projets
+# 🧰 Atelier
 
-Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
+**Atelier** réunit 23 applications graphiques simples et utiles, imaginées par **Victoiry**.
+Chaque application a sa propre fenêtre, son icône et son guide intégré.
 
 ## 📁 Organisation du dépôt
 
 | Dossier | Projet |
 |---|---|
-| `minitodo/` | 📝 **Mini To-Do** — liste de tâches dans le terminal |
+| `minitodo/` | 📝 **Mini To-Do** — liste de tâches graphique |
 | `mots-de-passe/` | 🔐 **Générateur de mots de passe** sécurisés |
 | `pomodoro/` | ⏱️ **Minuteur Pomodoro** (25 min / 5 min) |
 | `tri-fichiers/` | 🗂️ **Tri-fichiers** — range un dossier par type de fichier |
@@ -25,13 +26,17 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `sauvegarde/` | 🗃️ **Sauvegarde** — sauvegardes compressées |
 | `encodeur/` | 🔗 **Encodeur** — Base64 & URL |
 | `morse/` | 📯 **Morse** — texte ↔ code Morse |
-| `garcon-runner/` | 🏃 **Petit Garçon Runner** — jeu arcade (pygame) |
+| `garcon-runner/` | 🏃 **Petit Garçon Runner** — jeu arcade graphique (Tkinter) |
 | `shortaction/` | ⌨️ **ShortAction** — raccourcis clavier personnalisés (macOS/Windows, app PySide6) |
 | `depotscore/` | 🩺 **DepotScore** — audit de dépôts GitHub : score, utilité, lien de téléchargement |
 | `sillage/` | 🌊 **Sillage** — mémorisation par répétition espacée (app web locale, Python) |
 
-💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
-Exceptions : `shortaction/` (PySide6) et `sillage/` (application web locale).
+💡 Les paquets `.exe` et `.pkg` sont **déjà compilés** : aucune installation de
+Python n’est demandée. Les commandes présentes plus bas documentent les moteurs
+pour le développement ; elles ne sont pas nécessaires pour utiliser les apps.
+
+📖 **[Le guide complet des 23 applications](GUIDE.md)** explique à quoi sert
+chaque programme et quoi faire dans sa fenêtre.
 
 ## 🏷️ Versions et paquets
 
@@ -63,20 +68,25 @@ La CI **📦 Paquets des programmes** produit pour chacun :
 Les paquets macOS sont **universels (universal2)**. Chaque application est
 installée dans `/Applications` puis testée avant publication. Les paquets sont
 disponibles dans les artefacts de la CI et, lors d'une publication, dans la release
-[`programmes-v1.0`](https://github.com/Victoiry/Nael/releases/tag/programmes-v1.0).
+[`programmes-v1.0`](https://github.com/Victoiry/Projet/releases/tag/programmes-v1.0).
 
-## ⬇️ Téléchargements (Mini To-Do, prêts à l'emploi)
+## ⬇️ Téléchargements prêts à l’emploi
 
-→ **[GitHub Releases](https://github.com/Victoiry/Nael/releases)**
+→ **[Release Atelier 1.0](https://github.com/Victoiry/Projet/releases/tag/programmes-v1.0)**
 
-| Plateforme | Fichier |
-|---|---|
-| 🪟 Windows | `todolist.exe` (dans `todolist-windows.zip`) |
-| 🍎 macOS (Intel **et** Apple Silicon) | `MiniToDo.app` (dans `MiniToDo-mac.zip`) |
+La release contient les **23 applications × 2 plateformes = 46 paquets** :
 
-> 🍎 **Première ouverture sur Mac** : l'app n'est pas signée par Apple.
-> Si macOS la bloque : clic droit sur `MiniToDo.app` → **Ouvrir** → **Ouvrir**,
-> ou *Réglages Système → Confidentialité & Sécurité → « Ouvrir quand même »*.
+| Plateforme | Fichier | Installation |
+|---|---|---|
+| 🪟 Windows | `<Application>1.0.exe` | Double-clic sur le fichier |
+| 🍎 macOS Intel et Apple Silicon | `<Application>1.0.pkg` | Double-clic, puis l’app apparaît dans **Applications** |
+
+> 🍎 **Première ouverture sur Mac** : les applications ne sont pas notariées par
+> Apple. Si macOS en bloque une : clic droit → **Ouvrir** → **Ouvrir**, ou
+> *Réglages Système → Confidentialité & Sécurité → « Ouvrir quand même »*.
+
+Chaque application comprend un guide accessible depuis sa fenêtre. Le détail de
+toutes les fonctions est dans **[GUIDE.md](GUIDE.md)**.
 
 ---
 
@@ -372,7 +382,7 @@ lien de téléchargement (release adaptée à votre système, sinon code source 
 
 ```bash
 python depotscore/depotscore.py Victoiry           # tous les dépôts d'un compte
-python depotscore/depotscore.py Victoiry/Nael      # un seul dépôt
+python depotscore/depotscore.py Victoiry/Projet      # un seul dépôt
 python depotscore/depotscore.py --moi --details    # vos dépôts, critères détaillés
 python depotscore/depotscore.py --moi --format markdown -o rapport.md
 ```

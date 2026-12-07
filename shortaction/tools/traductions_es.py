@@ -111,7 +111,7 @@ ES = {
     "capture.effacer": "Borrar todo",
     "capture.signaler": "🚩 ¿Esta tecla no funciona?",
     "capture.signaler_titre": "Tecla no detectada",
-    "capture.signaler_texte": "Algunas teclas están reservadas por el sistema (p. ej. ⌘ Espacio para Spotlight) o gestionadas por el hardware (retroiluminación, volumen en algunos teclados).\n\nPrueba otra tecla, o repórtalo en el proyecto de GitHub para que añadamos soporte:\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+    "capture.signaler_texte": "Algunas teclas están reservadas por el sistema (p. ej. ⌘ Espacio para Spotlight) o gestionadas por el hardware (retroiluminación, volumen en algunos teclados).\n\nPrueba otra tecla, o repórtalo en el proyecto de GitHub para que añadamos soporte:\nGitHub → ShortAction → Issues.",
     # test
     "test.demarrer": "▶  Iniciar la captura",
     "test.arreter": "⏹  Detener la captura",

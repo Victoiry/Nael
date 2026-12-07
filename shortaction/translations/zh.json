@@ -63,7 +63,7 @@
   "capture.manuel_exemple": "或手动输入：cmd+shift+f8",
   "capture.manuel_inconnu": "未知按键：{touches}。请检查拼写（例如 cmd、f8、enter、up……）。",
   "capture.signaler": "🚩 这个按键无法使用？",
-  "capture.signaler_texte": "某些按键被系统保留（例如 ⌘ 空格用于 Spotlight），或在硬件层处理（背光、部分键盘的音量）。\n\n请尝试其他按键，或到 GitHub 项目反馈，以便我们添加支持：\ngithub.com/Victoiry/Nael → ShortAction → Issues。",
+  "capture.signaler_texte": "某些按键被系统保留（例如 ⌘ 空格用于 Spotlight），或在硬件层处理（背光、部分键盘的音量）。\n\n请尝试其他按键，或到 GitHub 项目反馈，以便我们添加支持：\nGitHub → ShortAction → Issues。",
   "capture.signaler_titre": "按键未被检测到",
   "capture.vide": "还没有按键……",
   "creer.aide_texte": "向导将带你完成 5 个步骤：按键数量、使用条件、按键选择、名称与操作，然后保存。你的快捷键在重启后依然保留。",

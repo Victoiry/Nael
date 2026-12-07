@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : sauvegarde
 Point d'entree : sauvegarde/sauvegarde.py
 Interface : graphique
+Collection : Atelier
 Paquets : Sauvegarde1.0.exe (Windows), Sauvegarde1.0.pkg (macOS universel Intel/Apple Silicon)

@@ -9,7 +9,7 @@ installation.
 
 Exemples :
     python depotscore.py Victoiry                  # tous les dépôts publics
-    python depotscore.py Victoiry/Nael             # un seul dépôt
+    python depotscore.py Victoiry/Projet             # un seul dépôt
     python depotscore.py --moi --format markdown -o rapport.md
     python depotscore.py --moi --details           # tous les critères
 """
@@ -822,7 +822,7 @@ def construire_parseur() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""exemples :
   python depotscore.py Victoiry                    tous les dépôts publics
-  python depotscore.py https://github.com/Victoiry/Nael
+  python depotscore.py https://github.com/Victoiry/Projet
   python depotscore.py --moi --format markdown -o rapport.md
   python depotscore.py --moi --details --sans-forks
 """,

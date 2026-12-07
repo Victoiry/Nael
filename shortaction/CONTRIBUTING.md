@@ -7,8 +7,8 @@ choses : typo, traduction, correctif, nouvelle action, nouvelle langue…
 ## Par où commencer
 
 ```bash
-git clone https://github.com/Victoiry/Nael.git
-cd Nael/shortaction
+git clone https://github.com/Victoiry/Projet.git
+cd Projet/shortaction
 python3 -m venv .venv && source .venv/bin/activate   # (ou --break-system-packages)
 pip install -r requirements.txt
 PYTHONPATH=src python3 -m unittest discover -s tests -v   # les tests doivent passer

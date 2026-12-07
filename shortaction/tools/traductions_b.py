@@ -92,11 +92,11 @@ TRADUCTIONS = {
         "Certaines touches sont réservées par le système (ex. ⌘ Espace pour Spotlight) "
         "ou gérées au matériel (rétroéclairage, volume sur certains claviers).\n\n"
         "Essayez une autre touche, ou signalez-le au projet GitHub pour que "
-        "nous ajoutions le support :\ngithub.com/Victoiry/Nael → ShortAction → Issues.",
+        "nous ajoutions le support :\nGitHub → ShortAction → Issues.",
         "Some keys are reserved by the system (e.g. ⌘ Space for Spotlight) or "
         "handled at hardware level (backlight, volume on some keyboards).\n\n"
         "Try another key, or report it on the GitHub project so we can add support:\n"
-        "github.com/Victoiry/Nael → ShortAction → Issues."),
+        "GitHub → ShortAction → Issues."),
     # -- page test --
     "test.demarrer": ("▶  Démarrer la capture", "▶  Start capture"),
     "test.arreter": ("⏹  Arrêter la capture", "⏹  Stop capture"),

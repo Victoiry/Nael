@@ -63,6 +63,7 @@ def generer_versions() -> None:
             f"Dossier : {programme['dossier']}\n"
             f"Point d'entree : {programme['entree']}\n"
             f"Interface : graphique\n"
+            f"Collection : Atelier\n"
             f"Paquets : {nom_paquet(programme)}.exe (Windows), "
             f"{nom_paquet(programme)}.pkg (macOS universel Intel/Apple Silicon)\n"
         )
@@ -85,7 +86,12 @@ def _environnement(programme: dict | None = None) -> dict:
     env["NO_COLOR"] = "1"
     env.setdefault("SDL_VIDEODRIVER", "dummy")
     env.setdefault("SDL_AUDIODRIVER", "dummy")
-    env.setdefault("QT_QPA_PLATFORM", "offscreen")
+    # Les tests de paquets doivent ouvrir une vraie fenêtre native sur
+    # Windows et macOS. Offscreen n’est utile que sur un Linux sans affichage.
+    if sys.platform.startswith("linux") and not env.get("DISPLAY"):
+        env.setdefault("QT_QPA_PLATFORM", "offscreen")
+    else:
+        env.pop("QT_QPA_PLATFORM", None)
     if programme and programme.get("pythonpath"):
         env["PYTHONPATH"] = str(RACINE / programme["pythonpath"])
     return env
@@ -218,6 +224,33 @@ def _tester_lancement_graphique(executable: Path) -> None:
         processus.wait()
 
 
+
+def _est_macho(chemin: Path) -> bool:
+    """Détecte les binaires Mach-O (y compris les binaires universels)."""
+    try:
+        with chemin.open("rb") as fichier:
+            magique = fichier.read(4)
+    except OSError:
+        return False
+    return magique in {
+        b"\xfe\xed\xfa\xce", b"\xce\xfa\xed\xfe",
+        b"\xfe\xed\xfa\xcf", b"\xcf\xfa\xed\xfe",
+        b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca",
+    }
+
+
+def _verifier_application_universelle(application: Path) -> None:
+    """Contrôle toutes les tranches Mach-O, pas seulement le lanceur."""
+    binaires = [p for p in application.rglob("*") if p.is_file() and _est_macho(p)]
+    if not binaires:
+        raise AssertionError(f"aucun binaire Mach-O trouvé dans {application}")
+    for binaire in binaires:
+        resultat = _executer(["lipo", "-info", str(binaire)], timeout=30)
+        info = resultat.stdout + resultat.stderr
+        if resultat.returncode or "x86_64" not in info or "arm64" not in info:
+            raise AssertionError(f"binaire non universel : {binaire} : {info}")
+    print(f"✓ {application.name} : {len(binaires)} binaires universels x86_64 + arm64")
+
 def tester_artefact(programme: dict) -> None:
     executable, paquet, application = _artefacts(programme)
     if not executable.is_file() or executable.stat().st_size == 0:
@@ -230,14 +263,13 @@ def tester_artefact(programme: dict) -> None:
             raise AssertionError(resultat.stdout + resultat.stderr)
         if application and not application.is_dir():
             raise AssertionError(f"application absente : {application}")
-        if os.environ.get("APPS_UNIVERSEL") == "1":
-            lipo = _executer(["lipo", "-info", str(executable)], timeout=30)
-            info = lipo.stdout + lipo.stderr
-            if lipo.returncode or "x86_64" not in info or "arm64" not in info:
-                raise AssertionError(f"binaire non universel : {info}")
+        if os.environ.get("APPS_UNIVERSEL") == "1" and application:
+            _verifier_application_universelle(application)
 
     if _est_application_graphique(programme):
-        resultat = _executer([str(executable), "--smoke"], timeout=30)
+        # Ouvre réellement la fenêtre (et teste ses commandes) : une simple
+        # vérification des ressources ne suffit pas pour une application GUI.
+        resultat = _executer([str(executable), "--smoke-gui"], timeout=60)
         if resultat.returncode:
             raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
     elif programme.get("test"):
@@ -267,6 +299,21 @@ def _commande_pyinstaller(programme: dict) -> list[str]:
     commande.append("--windowed" if _est_application_graphique(programme) else "--console")
     if sys.platform == "darwin" and os.environ.get("APPS_UNIVERSEL") == "1":
         commande += ["--target-arch", "universal2"]
+    commande += ["--paths", str(RACINE)]
+
+    # Icônes propres à chaque application (fenêtre et paquet).
+    icone_png = RACINE / "icones" / f"{programme['id']}.png"
+    if icone_png.is_file():
+        commande += ["--add-data", f"{icone_png}{os.pathsep}icones"]
+        if sys.platform == "win32":
+            icone_native = RACINE / "icones" / f"{programme['id']}.ico"
+        elif sys.platform == "darwin":
+            icone_native = RACINE / "icones" / f"{programme['id']}.icns"
+        else:
+            icone_native = icone_png
+        if icone_native.is_file():
+            commande += ["--icon", str(icone_native)]
+
     for chemin in programme.get("chemins", []):
         commande += ["--paths", str(RACINE / chemin)]
     for donnee in programme.get("donnees", []):
@@ -406,7 +453,9 @@ def tester_installe(programme: dict) -> None:
     if not executable.is_file():
         raise AssertionError(f"programme installé introuvable : {executable}")
     if _est_application_graphique(programme):
-        resultat = _executer([str(executable), "--smoke"], timeout=30)
+        # Ouvre réellement la fenêtre (et teste ses commandes) : une simple
+        # vérification des ressources ne suffit pas pour une application GUI.
+        resultat = _executer([str(executable), "--smoke-gui"], timeout=60)
         if resultat.returncode:
             raise AssertionError((resultat.stdout + resultat.stderr)[-3000:])
     elif programme.get("test"):

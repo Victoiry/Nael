@@ -3,4 +3,5 @@ Version complete : 1.0.0
 Dossier : des
 Point d'entree : des/des.py
 Interface : graphique
+Collection : Atelier
 Paquets : Des1.0.exe (Windows), Des1.0.pkg (macOS universel Intel/Apple Silicon)
