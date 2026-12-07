@@ -5,6 +5,8 @@ name: 🖼️ Interfaces graphiques
 
 on:
   workflow_dispatch:
+  push:
+    branches: [arena/bd04a973-nael]
 
 permissions:
   contents: read
